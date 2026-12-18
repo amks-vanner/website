@@ -1,0 +1,46 @@
+// IMPORTS ---------------------------------------------------------------------
+
+import amks_vanner_website/site.{type Site}
+import gleam/string
+
+// TYPES -----------------------------------------------------------------------
+
+/// Every page on the site.
+///
+pub type Route {
+  Home
+}
+
+// QUERIES ---------------------------------------------------------------------
+
+/// The route's path from the site root, always starting and ending with `/`.
+///
+pub fn path(route: Route) -> String {
+  case route {
+    Home -> "/"
+  }
+}
+
+/// A link to the route, for use in `href`. Includes the site's base path.
+///
+pub fn href(site: Site, route: Route) -> String {
+  site.base_path <> path(route)
+}
+
+/// The route's absolute URL, for canonical links and the sitemap.
+///
+pub fn url(site: Site, route: Route) -> String {
+  site.url <> path(route)
+}
+
+/// A link to a file in `assets/`, given its path from the site root.
+///
+pub fn asset(site: Site, path: String) -> String {
+  site.base_path <> path
+}
+
+/// Where the route's HTML is written, relative to the output folder.
+///
+pub fn file(route: Route) -> String {
+  string.drop_start(path(route), 1) <> "index.html"
+}
