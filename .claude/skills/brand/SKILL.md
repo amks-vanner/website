@@ -1,27 +1,77 @@
 ---
 name: brand
-description: This skill should be used when choosing colours, type, or spacing for the AMKS Vänner website, writing or reviewing markup in src/amks_vanner_website/view/ or src/app.css, or when the user mentions the look, the theme, the brand, or the graphical profile.
+description: This skill should be used when choosing colours, type, or spacing for the AMKs Vänner website, writing or reviewing markup in src/amks_vanner_website/view/ or src/app.css, placing the logo, or when the user mentions the look, the theme, the brand, the logo, or the graphical profile.
 ---
 
-# AMKS Vänner look
+# AMKs Vänner look
 
-There is no graphical profile yet. Until there is one, the theme in
-`src/app.css` (`@theme`) is the source of truth: change a value there, never
-in markup. When a profile arrives, record it with the `decision-record`
-skill, put it in `docs/`, and make this skill point at it.
+**Source of truth: `assets/profil/index.html`** (published at `/profil/`):
+the arms, colours with contrast, type scale, Google Docs settings, and logo
+files. Change that page first; `@theme` in `src/app.css` mirrors it. Why it
+looks this way: `docs/decisions/0005-graphical-profile.md`.
+
+The name is **AMKs Vänner**: lowercase genitive s. Never "AMKS".
+
+## Colour tokens
+
+Use the token, never a hex, in markup and CSS outside `@theme`.
+
+| Token | Hex | Profile name | Use |
+|---|---|---|---|
+| `neutral` | `#1A2238` | Vapenrock | header, footer, headings, dark panels |
+| `neutral-content` | `#F7F8FA` | | text on `bg-neutral` |
+| `muted-inverse` | `#A2AABB` | Ljusgrå | quiet text on `bg-neutral` only |
+| `accent` | `#C3C9D2` | Silver | rules and markers on `bg-neutral` only |
+| `primary` | `#B21C28` | Uppslagsröd | links, buttons, the rule under the header |
+| `primary-hover` | `#8C1520` | Mörkröd | hover on `primary` |
+| `primary-content` | `#FFFFFF` | | text on `bg-primary` |
+| `base-100` | `#FAFAF8` | Bas | page background |
+| `base-200` | `#EEF0F3` | Yta | panels and fields |
+| `base-300` | `#D9DEE5` | Linje | borders only, never a text surface |
+| `base-content` | `#161B2A` | Bläck | body text |
+| `muted` | `#535A6A` | Grå | quiet text on light surfaces |
+
+Gold (`#FAC419`) exists only inside the arms; it is not a token.
+
+### Contrast rules
+
+Never ship these; each fails WCAG AA:
+
+- **Red text on `bg-neutral`** (2.3:1). Red on dark blue is a line, never text.
+- **`text-muted` on `bg-neutral`** (2.3:1). Use `text-muted-inverse`.
+- **`text-accent` or `text-muted-inverse` on a light surface** (1.6, 2.2).
+- **Dark text on `bg-primary`.** Use `text-primary-content`.
+
+The profile's §02 table lists every allowed pair with its ratio. A new pair
+gets checked and added there first.
+
+## Type
+
+One family, Libre Baskerville (`font-body`, set on `body`), self-hosted in
+`assets/fonts/`. Headings are regular weight (400) in `neutral`; they get
+their weight from size. Size utilities carry their line-height; don't add
+`leading-*`.
+
+| Utility | Size | For |
+|---|---|---|
+| `text-display` | 44px | home page title, from `md:` up |
+| `text-h1` | 34px | page title |
+| `text-h2` | 26px | section heading |
+| `text-h3` | 19px | subheading, bold, in `base-content`; the site name in the header |
+| `text-body` | 17px | body text |
+| `text-small` | 14px | captions, footer; never smaller on screen |
+| `text-label` | 12px | menus, buttons, eyebrows; always with `uppercase` |
+
+## Logo
+
+Files in `assets/images/logo/`: `amks-vanner-vapen.svg` (colour) and
+`-svart`, `-vit`, `-guld` variants, PNGs, and lockups with the name. On the
+site, the colour arms sit beside the name and are decorative (`alt=""`).
+Never stretch, recolour, rotate or shadow them; the colour arms never sit on
+gold. Minimum 32px high on screen.
 
 ## Rules
 
-- **Theme tokens only, never hex** in markup: `text-primary`,
-  `bg-base-100`, `border-base-300`, `text-muted`. A colour that is missing
-  becomes a new token in `@theme`, with its contrast against the surface it
-  sits on in a comment.
-- **Type:** headings use the display family (`font-display`, set for
-  `h1`–`h6` in the base layer); body text uses `font-body`. Sizes come from
-  the scale: `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-body`,
-  `text-small`. Each carries its own line-height.
-- **Text contrast:** at least 4.5:1 (WCAG AA). `base-300` is for borders,
-  never a text surface.
 - **Spacing:** the 4px scale in the `tailwind` skill; no arbitrary pixels.
 - **Reading width:** body text sits in `max-w-(--container-prose)` (68ch),
   which the `prose` utility already sets for Markdown.

@@ -1,12 +1,18 @@
 # Plan
 
-What the AMKS Vänner website is and should be. Edited in place; the reasons
+What the AMKs Vänner website is and should be. Edited in place; the reasons
 behind each choice are in `docs/decisions/`.
 
 ## The site
 
-A public website for AMKS Vänner, in Swedish. For now it is one page, the
+A public website for AMKs Vänner, in Swedish. For now it is one page, the
 start page (`/`), written in `content/pages/home.md`.
+
+The graphical profile, at `/profil/` (`assets/profil/index.html`), is the
+association's: the arms, the uniform's dark blue and red, and Libre
+Baskerville, for the site, Google Docs and print
+([0005](decisions/0005-graphical-profile.md)). Logo files are in
+`assets/images/logo/`.
 
 ## How it is built
 

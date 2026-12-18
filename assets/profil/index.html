@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafisk profil – AMKs Vänner</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+  /* This page is the source of truth for the graphical profile;
+     src/app.css mirrors its values as Tailwind theme tokens. */
+
+  @font-face {
+    font-family: 'Libre Baskerville';
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../fonts/libre-baskerville-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Libre Baskerville';
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../fonts/libre-baskerville-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Libre Baskerville';
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../fonts/libre-baskerville-italic-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Libre Baskerville';
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../fonts/libre-baskerville-italic-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  :root {
+    --vapenrock: #1A2238;
+    --rod: #B21C28;
+    --morkrod: #8C1520;
+    --silver: #C3C9D2;
+    --guld: #FAC419;
+    --black: #161B2A;
+    --gra: #535A6A;
+    --gra-ljus: #A2AABB;
+    --ljus: #F7F8FA;
+    --bas: #FAFAF8;
+    --yta: #EEF0F3;
+    --linje: #D9DEE5;
+
+    --font: 'Libre Baskerville', Baskerville, Georgia, serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bas);
+    color: var(--black);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--rod); text-underline-offset: 3px; }
+  a:hover { color: var(--morkrod); }
+  :focus-visible { outline: 2px solid var(--rod); outline-offset: 2px; }
+
+  h1, h2, h3 { font-weight: 400; line-height: 1.2; color: var(--vapenrock); }
+  h2 { font-size: 30px; }
+  h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+  p + p { margin-top: 12px; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.82em; }
+  .label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* ── Masthead ── */
+  .masthead { background: var(--vapenrock); color: var(--ljus); border-bottom: 6px solid var(--rod); }
+  .masthead-inner {
+    max-width: 1040px; margin: 0 auto; padding: 64px 24px 56px;
+    display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center;
+  }
+  .masthead img { height: 168px; display: block; }
+  .masthead .label { color: var(--silver); }
+  .masthead h1 { font-size: 52px; margin: 8px 0 12px; color: var(--ljus); letter-spacing: 0.01em; }
+  .masthead p { color: var(--gra-ljus); max-width: 52ch; }
+
+  /* ── Sections ── */
+  main { max-width: 1040px; margin: 0 auto; padding: 0 24px 96px; }
+  section { padding-top: 80px; }
+  .section-head {
+    display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: baseline;
+    border-bottom: 1px solid var(--linje); padding-bottom: 16px; margin-bottom: 32px;
+  }
+  .section-num { color: var(--rod); font-size: 20px; font-weight: 700; }
+  .lead { max-width: 64ch; margin-bottom: 32px; }
+  .grid { display: grid; gap: 24px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 760px) {
+    .g2, .g4 { grid-template-columns: 1fr; }
+    .masthead-inner { grid-template-columns: 1fr; }
+    .masthead h1 { font-size: 38px; }
+  }
+  .note { font-size: 14px; color: var(--gra); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 1px 8px; border-radius: 4px; background: #F6DEDF; color: var(--morkrod); }
+
+  /* ── Logo ── */
+  .stage { border-radius: 6px; display: grid; place-items: center; padding: 40px 24px; min-height: 280px; }
+  .stage img { height: 200px; }
+  .stage-bas { background: var(--bas); border: 1px solid var(--linje); }
+  .stage-vit { background: #FFFFFF; border: 1px solid var(--linje); }
+  .stage-mork { background: var(--vapenrock); }
+  .stage-rod { background: var(--rod); }
+  .stage-guld { background: var(--guld); }
+  .caption { margin-top: 12px; font-size: 14px; }
+  .caption strong { color: var(--vapenrock); }
+
+  .lockup { display: inline-flex; align-items: center; gap: 0.55em; font-family: var(--font); font-weight: 400;
+    letter-spacing: 0.04em; line-height: 1; color: var(--vapenrock); white-space: nowrap; }
+  .lockup img { height: 2.3em; width: auto; }
+  .lockup-row { font-size: 36px; padding: 0.35em 0.45em; }
+  .lockup-stack { flex-direction: column; gap: 0.45em; font-size: 32px; padding: 0.4em 0.6em; }
+  .lockup-stack img { height: 3.8em; }
+  .lockup.on-dark { color: var(--ljus); }
+
+  .clearspace { display: inline-block; padding: 36px;
+    background: repeating-linear-gradient(45deg, rgba(178,28,40,0.08) 0 6px, transparent 6px 12px);
+    outline: 1px dashed var(--rod); }
+  .clearspace img { height: 160px; display: block; outline: 1px solid var(--linje); }
+  .misuse img { height: 120px; }
+  .misuse .stage { min-height: 200px; }
+
+  /* ── Colour ── */
+  .swatch { border-radius: 6px; overflow: hidden; border: 1px solid var(--linje); background: #FFFFFF; }
+  .swatch-chip { height: 136px; padding: 16px; display: flex; align-items: flex-end; font-size: 19px; }
+  .swatch-body { padding: 16px; font-size: 14px; }
+  .swatch-body dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin-top: 8px; }
+  .swatch-body dt { color: var(--gra); }
+  .swatch-body dd { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; }
+  .swatch-small .swatch-chip { height: 80px; font-size: 16px; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linje); vertical-align: top; }
+  th { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gra); }
+  .pair { display: inline-block; padding: 4px 12px; border-radius: 4px; font-weight: 700; min-width: 180px; }
+  .ok { color: #24502A; font-weight: 700; }
+  .no { color: var(--morkrod); font-weight: 700; }
+
+  /* ── Type ── */
+  .specimen { border-top: 1px solid var(--linje); padding: 24px 0; display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
+  .specimen .meta { font-size: 14px; color: var(--gra); }
+  .specimen .meta strong { display: block; color: var(--vapenrock); }
+  @media (max-width: 760px) { .specimen { grid-template-columns: 1fr; gap: 8px; } }
+
+  .docs-steps { counter-reset: step; list-style: none; }
+  .docs-steps li { counter-increment: step; padding-left: 44px; position: relative; margin-top: 12px; }
+  .docs-steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--vapenrock); color: var(--ljus);
+    font-weight: 700; font-size: 14px; display: grid; place-items: center;
+  }
+
+  /* ── Example ── */
+  .mock { border: 1px solid var(--linje); border-radius: 6px; overflow: hidden; background: var(--bas); }
+  .mock-head { background: var(--vapenrock); border-bottom: 5px solid var(--rod); padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center; }
+  .mock-head .lockup { font-size: 20px; color: var(--ljus); }
+  .mock-nav { display: flex; gap: 20px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gra-ljus); white-space: nowrap; }
+  .mock-nav span:first-child { color: var(--ljus); border-bottom: 2px solid var(--silver); }
+  @media (max-width: 640px) { .mock-nav { display: none; } }
+  .mock-hero { background: var(--yta); padding: 36px 24px; border-bottom: 1px solid var(--linje); }
+  .mock-hero .label { color: var(--rod); }
+  .mock-hero h1 { font-size: 34px; margin: 6px 0 10px; }
+  .mock-hero p { color: var(--gra); max-width: 54ch; }
+  .button { display: inline-block; margin-top: 20px; background: var(--rod); color: #FFFFFF; padding: 10px 20px; border-radius: 4px;
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+  .button:hover { background: var(--morkrod); color: #FFFFFF; }
+  .mock-body { padding: 32px 24px 40px; display: grid; grid-template-columns: 1fr 220px; gap: 28px; }
+  @media (max-width: 640px) { .mock-body { grid-template-columns: 1fr; } }
+  .mock-body h2 { font-size: 24px; margin-bottom: 8px; }
+  .card { background: var(--vapenrock); color: var(--ljus); border-radius: 6px; padding: 18px; border-top: 4px solid var(--silver); align-self: start; }
+  .card .date { font-size: 24px; font-weight: 700; line-height: 1.1; }
+  .card p { font-size: 14px; color: var(--gra-ljus); margin-top: 4px; }
+  .mock-foot { background: var(--vapenrock); color: var(--gra-ljus); padding: 16px 24px; font-size: 14px; }
+
+  .downloads li { list-style: none; padding: 10px 0; border-bottom: 1px solid var(--linje); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .downloads a + a { margin-left: 12px; }
+  .downloads li span:not(.links) { color: var(--gra); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <img src="../images/logo/amks-vanner-vapen.svg" alt="AMKs Vänners vapen: en gyllene lyra på röd sköld">
+    <div>
+      <p class="label">Grafisk profil</p>
+      <h1>AMKs Vänner</h1>
+      <p>Vapen, färger och typsnitt för föreningens webbplats, dokument och trycksaker.
+         Allt här är gratis att använda och finns i Google Dokument.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 ─────────────────────────────────────────────── -->
+<section id="vapnet">
+  <div class="section-head"><span class="section-num">01</span><h2>Vapnet</h2></div>
+  <p class="lead">Föreningens kännetecken är vapnet: en gyllene lyra på röd sköld. Det är ritat om
+    som vektorgrafik efter den gamla bilden, med samma former, symmetriskt och med rena kanter,
+    så att det blir skarpt i alla storlekar. Rita inte om det, och ändra inte färgerna utanför
+    varianterna nedan.</p>
+
+  <div class="grid g4">
+    <figure>
+      <div class="stage stage-bas"><img src="../images/logo/amks-vanner-vapen.svg" alt="Vapnet i färg"></div>
+      <figcaption class="caption"><strong>Färg</strong> – förstahandsvalet, på ljus eller mörkblå bakgrund.</figcaption>
+    </figure>
+    <figure>
+      <div class="stage stage-mork"><img src="../images/logo/amks-vanner-vapen.svg" alt="Vapnet i färg på mörkblå bakgrund"></div>
+      <figcaption class="caption"><strong>Färg på vapenrock</strong> – guldet lyser mot det mörkblå.</figcaption>
+    </figure>
+    <figure>
+      <div class="stage stage-vit"><img src="../images/logo/amks-vanner-vapen-svart.svg" alt="Vapnet i svart"></div>
+      <figcaption class="caption"><strong>Svart</strong> – svartvita utskrifter och stämplar.</figcaption>
+    </figure>
+    <figure>
+      <div class="stage stage-rod"><img src="../images/logo/amks-vanner-vapen-vit.svg" alt="Vapnet i vitt på röd bakgrund"></div>
+      <figcaption class="caption"><strong>Vitt</strong> – på röd bakgrund eller på foto.</figcaption>
+    </figure>
+  </div>
+  <p class="note" style="margin-top:16px">Det finns också en <a href="../images/logo/amks-vanner-vapen-guld.svg">guldvariant</a>
+    för mörkblå bakgrund, till exempel brodyr eller präglade trycksaker.
+    I svart, vitt och guld är lyran urstansad: bakgrunden syns igenom.</p>
+
+  <h3 style="margin-top:48px">Med namn</h3>
+  <p class="lead">Namnet skrivs <strong>AMKs Vänner</strong>: s:et är genitiv och skrivs litet.
+    Det sätts i Libre Baskerville med lite luft mellan bokstäverna, och vapnet är drygt
+    dubbelt så högt som versalerna. Använd de färdiga bilderna under <a href="#filer">Filer</a>
+    i stället för att bygga själv.</p>
+  <div class="grid g2">
+    <figure>
+      <div class="stage stage-bas"><span class="lockup lockup-row" id="lockup-liggande"><img src="../images/logo/amks-vanner-vapen.svg" alt="">AMKs Vänner</span></div>
+      <figcaption class="caption"><strong>Liggande</strong> – sidhuvud, brevpapper, webben.</figcaption>
+    </figure>
+    <figure>
+      <div class="stage stage-bas"><span class="lockup lockup-stack" id="lockup-staende"><img src="../images/logo/amks-vanner-vapen.svg" alt="">AMKs Vänner</span></div>
+      <figcaption class="caption"><strong>Stående</strong> – affischer, omslag, programblad.</figcaption>
+    </figure>
+    <figure>
+      <div class="stage stage-mork"><span class="lockup lockup-row on-dark" id="lockup-liggande-mork"><img src="../images/logo/amks-vanner-vapen.svg" alt="">AMKs Vänner</span></div>
+      <figcaption class="caption"><strong>Liggande, mörk bakgrund</strong> – namnet i ljust.</figcaption>
+    </figure>
+    <figure>
+      <div class="stage stage-mork"><span class="lockup lockup-stack on-dark" id="lockup-staende-mork"><img src="../images/logo/amks-vanner-vapen.svg" alt="">AMKs Vänner</span></div>
+      <figcaption class="caption"><strong>Stående, mörk bakgrund</strong></figcaption>
+    </figure>
+  </div>
+
+  <div class="grid g2" style="margin-top:48px">
+    <div>
+      <h3>Frizon och minsta storlek</h3>
+      <p>Håll fritt runt vapnet minst en fjärdedel av sköldens bredd. Ingen text, kant eller
+        bildkant får gå in i den ytan.</p>
+      <p>Minsta storlek: <strong>16 mm</strong> hög i tryck, <strong>32 px</strong> på skärm.
+        Mindre än så flyter strängarna ihop; använd då bara vapnet utan namn.</p>
+    </div>
+    <div style="text-align:center">
+      <span class="clearspace"><img src="../images/logo/amks-vanner-vapen.svg" alt="Vapnet med frizon markerad"></span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:48px">Gör inte så här</h3>
+  <div class="grid g4 misuse">
+    <figure>
+      <div class="stage stage-bas"><img src="../images/logo/amks-vanner-vapen.svg" alt="" style="transform:scaleX(1.4)"></div>
+      <figcaption class="caption"><span class="tag">Nej</span> Sträck eller tryck inte ihop.</figcaption>
+    </figure>
+    <figure>
+      <div class="stage stage-bas"><img src="../images/logo/amks-vanner-vapen.svg" alt="" style="filter:hue-rotate(190deg)"></div>
+      <figcaption class="caption"><span class="tag">Nej</span> Byt inte färger.</figcaption>
+    </figure>
+    <figure>
+      <div class="stage stage-guld"><img src="../images/logo/amks-vanner-vapen.svg" alt=""></div>
+      <figcaption class="caption"><span class="tag">Nej</span> Inte färgvapnet på guld – lyran försvinner.</figcaption>
+    </figure>
+    <figure>
+      <div class="stage stage-bas"><img src="../images/logo/amks-vanner-vapen.svg" alt="" style="transform:rotate(-12deg);filter:drop-shadow(6px 8px 4px rgba(0,0,0,.45))"></div>
+      <figcaption class="caption"><span class="tag">Nej</span> Ingen skugga, inget vridet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 02 ─────────────────────────────────────────────── -->
+<section id="farger">
+  <div class="section-head"><span class="section-num">02</span><h2>Färger</h2></div>
+  <p class="lead">Färgerna kommer från musikkårens uniform, Göta livgardes paraduniform m/1886:
+    mörkblå vapenrock, röda uppslag och passepoaler, silverknappar. Mörkblått ramar in, rött
+    markerar det man ska klicka på eller lägga märke till, och silver är en diskret detalj.
+    Guldet finns i vapnet och lyser mot det blå; det används inte som egen färg.</p>
+
+  <div class="grid g4">
+    <div class="swatch">
+      <div class="swatch-chip" style="background:var(--vapenrock);color:var(--ljus)">Vapenrock</div>
+      <div class="swatch-body">Ram: sidhuvud, sidfot, rubriker, omslag.
+        <dl><dt>HEX</dt><dd>#1A2238</dd><dt>RGB</dt><dd>26 34 56</dd><dt>CMYK</dt><dd>54 40 0 78</dd></dl></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-chip" style="background:var(--rod);color:#FFFFFF">Uppslagsröd</div>
+      <div class="swatch-body">Länkar, knappar, linjen under sidhuvudet.
+        <dl><dt>HEX</dt><dd>#B21C28</dd><dt>RGB</dt><dd>178 28 40</dd><dt>CMYK</dt><dd>0 84 78 30</dd></dl></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-chip" style="background:var(--silver);color:var(--vapenrock)">Silver</div>
+      <div class="swatch-body">Detaljer på mörkblått: linjer, markeringar.
+        <dl><dt>HEX</dt><dd>#C3C9D2</dd><dt>RGB</dt><dd>195 201 210</dd><dt>CMYK</dt><dd>7 4 0 18</dd></dl></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-chip" style="background:var(--guld);color:var(--vapenrock)">Lyrguld</div>
+      <div class="swatch-body">Bara i vapnet.
+        <dl><dt>HEX</dt><dd>#FAC419</dd><dt>RGB</dt><dd>250 196 25</dd><dt>CMYK</dt><dd>0 22 90 2</dd></dl></div>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-top:24px">
+    <div class="swatch swatch-small">
+      <div class="swatch-chip" style="background:var(--black);color:var(--ljus)">Bläck</div>
+      <div class="swatch-body">Brödtext. Hovring på knappar: <code>#8C1520</code>.<dl><dt>HEX</dt><dd>#161B2A</dd></dl></div>
+    </div>
+    <div class="swatch swatch-small">
+      <div class="swatch-chip" style="background:var(--gra);color:#FFFFFF">Grå</div>
+      <div class="swatch-body">Dämpad text på ljust. På mörkt: <code>#A2AABB</code>.<dl><dt>HEX</dt><dd>#535A6A</dd></dl></div>
+    </div>
+    <div class="swatch swatch-small">
+      <div class="swatch-chip" style="background:var(--bas);color:var(--black)">Bas</div>
+      <div class="swatch-body">Bakgrund.<dl><dt>HEX</dt><dd>#FAFAF8</dd></dl></div>
+    </div>
+    <div class="swatch swatch-small">
+      <div class="swatch-chip" style="background:var(--yta);color:var(--black)">Yta</div>
+      <div class="swatch-body">Rutor och fält. Linjer: <code>#D9DEE5</code>.<dl><dt>HEX</dt><dd>#EEF0F3</dd></dl></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">CMYK-värdena är omräknade från skärmfärgerna och är en
+    startpunkt. Be tryckeriet om ett provtryck när färgen är viktig, till exempel på tryckta
+    vapen.</p>
+
+  <h3 style="margin-top:48px">Text som går att läsa</h3>
+  <p class="lead">Text ska ha minst kontrasten 4,5:1 mot bakgrunden (WCAG AA).</p>
+  <table>
+    <thead><tr><th>Text på bakgrund</th><th>Kontrast</th><th>Får användas</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pair" style="background:var(--bas);color:var(--black);border:1px solid var(--linje)">Bläck på bas</span></td><td>16,4</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:var(--bas);color:var(--vapenrock);border:1px solid var(--linje)">Vapenrock på bas</span></td><td>15,1</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:var(--bas);color:var(--rod);border:1px solid var(--linje)">Röd på bas</span></td><td>6,5</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:var(--yta);color:var(--gra)">Grå på yta</span></td><td>6,1</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:var(--rod);color:#FFFFFF">Vitt på röd</span></td><td>6,8</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:var(--vapenrock);color:var(--ljus)">Ljust på vapenrock</span></td><td>14,9</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:var(--vapenrock);color:var(--silver)">Silver på vapenrock</span></td><td>9,5</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:var(--vapenrock);color:var(--gra-ljus)">Ljusgrå på vapenrock</span></td><td>6,8</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:var(--vapenrock);color:var(--rod)">Röd på vapenrock</span></td><td>2,3</td><td class="no">Aldrig – rött på mörkblått är bara linjer</td></tr>
+      <tr><td><span class="pair" style="background:var(--vapenrock);color:var(--gra)">Grå på vapenrock</span></td><td>2,3</td><td class="no">Aldrig – använd ljusgrå</td></tr>
+      <tr><td><span class="pair" style="background:var(--bas);color:var(--silver);border:1px solid var(--linje)">Silver på bas</span></td><td>1,6</td><td class="no">Aldrig – silver hör till det mörka</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 03 ─────────────────────────────────────────────── -->
+<section id="typsnitt">
+  <div class="section-head"><span class="section-num">03</span><h2>Typsnitt</h2></div>
+  <p class="lead">Ett typsnitt till allt: <strong>Libre Baskerville</strong>. Baskerville är ett
+    engelskt boktryck från 1750-talet, den sortens typsnitt som programblad och kungörelser
+    sattes i. Libre Baskerville är ritad för skärm, med stora gemener och kraftiga seriffer, och
+    är lätt att läsa även i små grader. Den är fri (SIL Open Font License) och finns i Google
+    Dokument.</p>
+
+  <div class="specimen">
+    <div class="meta"><strong>Rubriker</strong>Normal vikt (400), stor grad. Rubriker får sin
+      tyngd av storleken, inte av fetstil.</div>
+    <div>
+      <p style="font-size:44px;line-height:1.15;color:var(--vapenrock)">Konsert och gemenskap</p>
+    </div>
+  </div>
+  <div class="specimen">
+    <div class="meta"><strong>Brödtext</strong>Normal 400, fet 700 för små rubriker och betoning,
+      kursiv.</div>
+    <div>
+      <p style="font-size:20px;line-height:1.55">Det här är en exempeltext som visar hur brödtexten
+        ser ut i ett löpande stycke, med <em>kursiv</em> och <strong>fetstil</strong> för betoning.</p>
+      <p style="font-size:24px;line-height:1.4;margin-top:12px">ABCDEFGHIJKLMNOPQRSTUVWXYZ ÅÄÖ<br>abcdefghijklmnopqrstuvwxyz åäö 0123456789</p>
+    </div>
+  </div>
+  <div class="specimen">
+    <div class="meta"><strong>Etiketter</strong>Versaler, 12 px, med luft mellan bokstäverna:
+      menyer, knappar, små överrubriker.</div>
+    <div><p class="label" style="color:var(--rod)">Kommande konserter</p></div>
+  </div>
+
+  <h3 style="margin-top:40px">Hierarki</h3>
+  <table>
+    <thead><tr><th>Nivå</th><th>Webben</th><th>Google Dokument</th><th>Utseende</th></tr></thead>
+    <tbody>
+      <tr><td style="font-size:26px;line-height:1.15;color:var(--vapenrock)">Titel</td><td>44 px</td><td>Rubrik: 26 pt</td><td>Normal, vapenrock</td></tr>
+      <tr><td style="font-size:22px;color:var(--vapenrock)">Rubrik 1</td><td>34 px</td><td>Rubrik 1: 20 pt</td><td>Normal, vapenrock</td></tr>
+      <tr><td style="font-size:18px;color:var(--vapenrock)">Rubrik 2</td><td>26 px</td><td>Rubrik 2: 15 pt</td><td>Normal, vapenrock</td></tr>
+      <tr><td style="font-weight:700">Rubrik 3</td><td>19 px</td><td>Rubrik 3: 12 pt</td><td>Fet, bläck</td></tr>
+      <tr><td>Brödtext</td><td>17 px, radavstånd 1,65</td><td>Normal text: 11 pt, radavstånd 1,4</td><td>Normal, bläck</td></tr>
+      <tr><td style="font-size:13px;color:var(--gra)">Liten text</td><td>14 px</td><td>9 pt</td><td>Normal, grå</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="margin-top:12px">Libre Baskerville är stor för sin grad, därför är
+    brödtexten 17 px på webben och 11 pt i dokument. Gå aldrig under 14 px på skärm.</p>
+
+  <h3 style="margin-top:48px">Ställ in Google Dokument</h3>
+  <p>Gör det en gång i en mall, så följer alla nya dokument profilen.</p>
+  <ol class="docs-steps">
+    <li>Klicka på typsnittsmenyn, välj <strong>Fler teckensnitt</strong>, sök fram
+      <strong>Libre Baskerville</strong> och lägg till det.</li>
+    <li>Skriv en rad, markera den och sätt typsnitt, storlek och färg enligt tabellen ovan.
+      Färgerna skrivs in under <strong>Anpassad</strong> med hex-koden: vapenrock
+      <code>#1A2238</code>, bläck <code>#161B2A</code>.</li>
+    <li>Öppna stilmenyn (<strong>Normal text</strong>), välj stilen och
+      <strong>Uppdatera … så att den matchar</strong>. Gör så för Rubrik, Rubrik 1–3 och Normal text.</li>
+    <li>Välj <strong>Format → Styckeformat → Alternativ → Spara som mina standardformat</strong>.</li>
+    <li>Infoga vapnet med <strong>Infoga → Bild</strong> och den liggande PNG-bilden nedan i sidhuvudet,
+      ungefär 1,5 cm hög.</li>
+  </ol>
+</section>
+
+<!-- 04 ─────────────────────────────────────────────── -->
+<section id="exempel">
+  <div class="section-head"><span class="section-num">04</span><h2>I bruk</h2></div>
+  <p class="lead">Så här ser det ut tillsammans: mörkblått sidhuvud med röd linje, som
+    uppslagen på en vapenrock, ljus bakgrund, mörkblå rubriker och en röd knapp. Formen är lugn
+    och stram; vapnet står för färgen.</p>
+  <div class="mock">
+    <div class="mock-head">
+      <span class="lockup"><img src="../images/logo/amks-vanner-vapen.svg" alt="">AMKs Vänner</span>
+      <span class="mock-nav"><span>Start</span><span>Konserter</span><span>Bli medlem</span></span>
+    </div>
+    <div class="mock-hero">
+      <p class="label">Välkommen</p>
+      <h1>Exempelrubrik</h1>
+      <p>Exempeltext: en kort ingress om föreningen och vad den gör.</p>
+      <a class="button" href="#exempel">Bli medlem</a>
+    </div>
+    <div class="mock-body">
+      <div>
+        <h2>Om föreningen</h2>
+        <p>Brödtext i bläck på ljus bakgrund, med en <a href="#exempel">länk i rött</a> mitt i
+          meningen och radlängd för bekväm läsning.</p>
+      </div>
+      <div class="card"><div class="date">14 mars</div><p>Exempelkonsert, kl. 15.00</p></div>
+    </div>
+    <div class="mock-foot">AMKs Vänner</div>
+  </div>
+</section>
+
+<!-- 05 ─────────────────────────────────────────────── -->
+<section id="filer">
+  <div class="section-head"><span class="section-num">05</span><h2>Filer</h2></div>
+  <p class="lead">SVG för webben och tryck (skarp i alla storlekar), PNG för Google Dokument,
+    Word och Canva. PNG-bilderna har genomskinlig bakgrund.</p>
+  <ul class="downloads">
+    <li><span class="links"><a href="../images/logo/amks-vanner-vapen.svg" download>Vapen, färg – SVG</a> <a href="../images/logo/amks-vanner-vapen.png" download>PNG</a></span><span>förstahandsvalet</span></li>
+    <li><span class="links"><a href="../images/logo/amks-vanner-liggande.png" download>Liggande med namn – PNG</a></span><span>för ljus bakgrund</span></li>
+    <li><span class="links"><a href="../images/logo/amks-vanner-liggande-mork.png" download>Liggande med namn, mörk bakgrund – PNG</a></span><span>ljus text</span></li>
+    <li><span class="links"><a href="../images/logo/amks-vanner-staende.png" download>Stående med namn – PNG</a></span><span>för ljus bakgrund</span></li>
+    <li><span class="links"><a href="../images/logo/amks-vanner-staende-mork.png" download>Stående med namn, mörk bakgrund – PNG</a></span><span>ljus text</span></li>
+    <li><span class="links"><a href="../images/logo/amks-vanner-vapen-svart.svg" download>Vapen, svart – SVG</a> <a href="../images/logo/amks-vanner-vapen-svart.png" download>PNG</a></span><span>svartvitt</span></li>
+    <li><span class="links"><a href="../images/logo/amks-vanner-vapen-vit.svg" download>Vapen, vitt – SVG</a> <a href="../images/logo/amks-vanner-vapen-vit.png" download>PNG</a></span><span>på rött eller foto</span></li>
+    <li><span class="links"><a href="../images/logo/amks-vanner-vapen-guld.svg" download>Vapen, guld – SVG</a> <a href="../images/logo/amks-vanner-vapen-guld.png" download>PNG</a></span><span>på mörkblått</span></li>
+    <li><span class="links"><a href="https://fonts.google.com/specimen/Libre+Baskerville">Libre Baskerville</a></span><span>Google Fonts, för Word och datorn</span></li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
