@@ -14,7 +14,7 @@ import lustre/element/html
 ///
 pub fn view(page: Page) -> List(Element(a)) {
   [
-    html.h1([attribute.class("mb-8 text-h1 font-bold")], [html.text(page.title)]),
+    html.h1([attribute.class("mb-8 text-h1")], [html.text(page.title)]),
     document.prose([], page.body),
   ]
 }

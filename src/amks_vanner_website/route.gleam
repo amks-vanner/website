@@ -39,6 +39,12 @@ pub fn asset(site: Site, path: String) -> String {
   site.base_path <> path
 }
 
+/// The absolute URL of a file in `assets/`, for link previews.
+///
+pub fn asset_url(site: Site, path: String) -> String {
+  site.url <> path
+}
+
 /// Where the route's HTML is written, relative to the output folder.
 ///
 pub fn file(route: Route) -> String {

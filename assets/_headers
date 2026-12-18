@@ -1,0 +1,8 @@
+# Response headers for Cloudflare Workers static assets; read at deploy, not
+# served. https://developers.cloudflare.com/workers/static-assets/headers/
+#
+# Fonts are cached for a year without revalidation, so repeat visits never
+# show the fallback font. The file names don't change with their contents:
+# replacing a font means giving it a new name (see assets/fonts/README.md).
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

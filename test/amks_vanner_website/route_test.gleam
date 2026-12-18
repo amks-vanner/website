@@ -8,6 +8,8 @@ pub fn href_includes_base_path_test() {
   assert route.href(site, route.Home) == "/website/"
   assert route.url(site, route.Home) == "https://example.org/website/"
   assert route.asset(site, "/css/site.css") == "/website/css/site.css"
+  assert route.asset_url(site, "/favicon.svg")
+    == "https://example.org/website/favicon.svg"
 }
 
 pub fn root_site_has_no_base_path_test() {

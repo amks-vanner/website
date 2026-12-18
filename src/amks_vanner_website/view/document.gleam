@@ -2,6 +2,7 @@
 
 import amks_vanner_website/route.{type Route}
 import amks_vanner_website/site.{type Site}
+import gleam/list
 import gleam/option.{type Option, None, Some}
 import lustre/attribute
 import lustre/element.{type Element}
@@ -15,7 +16,7 @@ pub type Meta {
 
 // CONSTANTS -------------------------------------------------------------------
 
-pub const site_name = "AMKS Vänner"
+pub const site_name = "AMKs Vänner"
 
 // VIEW ------------------------------------------------------------------------
 
@@ -42,11 +43,11 @@ pub fn not_found(site: Site) -> Element(a) {
       ]),
       html.title([], "Sidan finns inte – " <> site_name),
       html.meta([attribute.name("robots"), attribute.content("noindex")]),
-      stylesheet(site),
+      icons_and_styles(site),
       analytics(site.analytics_token),
     ]),
     layout(site, [
-      html.h1([attribute.class("mb-4 text-h1 font-bold")], [
+      html.h1([attribute.class("mb-4 text-h1")], [
         html.text("Sidan finns inte"),
       ]),
       html.p([attribute.class("mb-6")], [
@@ -55,7 +56,7 @@ pub fn not_found(site: Site) -> Element(a) {
       html.a(
         [
           attribute.href(route.href(site, route.Home)),
-          attribute.class("text-primary underline"),
+          attribute.class("text-primary underline hover:text-primary-hover"),
         ],
         [html.text("Till startsidan")],
       ),
@@ -111,16 +112,53 @@ fn head(site: Site, meta: Meta) -> Element(a) {
     property("og:url", route.url(site, meta.route)),
     property("og:type", "website"),
     property("og:locale", "sv_SE"),
-    stylesheet(site),
+    property(
+      "og:image",
+      route.asset_url(site, "/images/logo/amks-vanner-vapen.png"),
+    ),
+    icons_and_styles(site),
     analytics(site.analytics_token),
   ])
 }
 
-fn stylesheet(site: Site) -> Element(a) {
-  html.link([
-    attribute.rel("stylesheet"),
-    attribute.href(route.asset(site, "/css/site.css")),
+fn icons_and_styles(site: Site) -> Element(a) {
+  element.fragment([
+    html.link([
+      attribute.rel("icon"),
+      attribute.type_("image/svg+xml"),
+      attribute.href(route.asset(site, "/favicon.svg")),
+    ]),
+    html.link([
+      attribute.rel("apple-touch-icon"),
+      attribute.href(route.asset(site, "/apple-touch-icon.png")),
+    ]),
+    html.link([
+      attribute.rel("stylesheet"),
+      attribute.href(route.asset(site, "/css/site.css")),
+    ]),
+    font_preloads(site),
   ])
+}
+
+/// Starts downloading the text font alongside the stylesheet, instead of
+/// after it has been parsed, so the fallback font shows for as short a time
+/// as possible. Only the `latin` subset: it covers Swedish, and every page
+/// uses it.
+///
+fn font_preloads(site: Site) -> Element(a) {
+  element.fragment(
+    list.map(["libre-baskerville-latin"], fn(font) {
+      html.link([
+        attribute.rel("preload"),
+        attribute.href(route.asset(site, "/fonts/" <> font <> ".woff2")),
+        attribute.attribute("as", "font"),
+        attribute.type_("font/woff2"),
+        // Fonts are always fetched in CORS mode; without this the preloaded
+        // copy isn't reused and the font downloads twice.
+        attribute.attribute("crossorigin", ""),
+      ])
+    }),
+  )
 }
 
 fn property(name: String, content: String) -> Element(a) {
@@ -176,24 +214,45 @@ fn skip_link() -> Element(a) {
   )
 }
 
+/// The red rule under the dark blue header echoes the red facings on the
+/// band's dark blue tunic (graphical profile §02).
+///
 fn header(site: Site) -> Element(a) {
-  html.header([attribute.class("border-b border-base-300")], [
-    html.div([attribute.class("mx-auto max-w-3xl px-4 py-4")], [
+  html.header([attribute.class("border-b-4 border-primary bg-neutral")], [
+    html.div([attribute.class("mx-auto max-w-3xl px-4 py-3")], [
       html.a(
         [
           attribute.href(route.href(site, route.Home)),
-          attribute.class("font-display text-h3 font-bold"),
+          attribute.class(
+            "inline-flex items-center gap-3 text-h3 text-neutral-content",
+          ),
         ],
-        [html.text(site_name)],
+        [logo(site), html.text(site_name)],
       ),
     ]),
   ])
 }
 
+/// Decorative: the site name always sits beside it.
+///
+fn logo(site: Site) -> Element(a) {
+  html.img([
+    attribute.src(route.asset(site, "/images/logo/amks-vanner-vapen.svg")),
+    attribute.alt(""),
+    attribute.width(38),
+    attribute.height(44),
+    attribute.class("h-11 w-auto"),
+  ])
+}
+
 fn footer() -> Element(a) {
-  html.footer([attribute.class("border-t border-base-300")], [
+  html.footer([attribute.class("bg-neutral")], [
     html.p(
-      [attribute.class("mx-auto max-w-3xl px-4 py-6 text-small text-muted")],
+      [
+        attribute.class(
+          "mx-auto max-w-3xl px-4 py-6 text-small text-muted-inverse",
+        ),
+      ],
       [html.text(site_name)],
     ),
   ])
