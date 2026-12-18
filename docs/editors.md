@@ -1,6 +1,6 @@
 # Redigera webbplatsen
 
-Redaktörer redigerar AMKS Vänners webbplats med ett GitHub-konto.
+Redaktörer redigerar AMKs Vänners webbplats med ett GitHub-konto.
 
 ## Du har fått en inbjudan via mejl
 

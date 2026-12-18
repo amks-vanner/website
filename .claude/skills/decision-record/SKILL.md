@@ -1,6 +1,6 @@
 ---
 name: decision-record
-description: This skill should be used when a choice about the AMKS Vänner website is made, proposed, or changed — choosing a technology, service, design rule, content policy, or process — or when the user says "record a decision", "we decided", "let's go with", "change the decision on", or resolves an issue labelled `decision`. Writes or supersedes a numbered record in docs/decisions/ and keeps docs/plan.md and the GitHub issue in step.
+description: This skill should be used when a choice about the AMKs Vänner website is made, proposed, or changed — choosing a technology, service, design rule, content policy, or process — or when the user says "record a decision", "we decided", "let's go with", "change the decision on", or resolves an issue labelled `decision`. Writes or supersedes a numbered record in docs/decisions/ and keeps docs/plan.md and the GitHub issue in step.
 ---
 
 # Decision records

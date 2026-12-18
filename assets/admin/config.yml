@@ -27,7 +27,7 @@ slug:
   encoding: ascii
   clean_accents: true
 
-app_title: AMKS Vänner
+app_title: AMKs Vänner
 
 media_folder: assets/images/uploads
 public_folder: /images/uploads
