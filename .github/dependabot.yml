@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # The CMS sign-in Worker's code (workers/cms-auth/upstream). Merged by hand
+  # after reading the diff: the Worker holds the GitHub App's client secret
+  # and hands out tokens that can write to this repository. The cooldown
+  # proposes only commits that have been public for two weeks, long enough
+  # for a broken or malicious one to be noticed upstream.
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: chore
