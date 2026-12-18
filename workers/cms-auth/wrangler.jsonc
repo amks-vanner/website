@@ -13,10 +13,9 @@
   "account_id": "7778aad6cccc15d3653599de4cb4fc52",
   "workers_dev": true,
   "vars": {
-    // The client ID of the GitHub App in the amks-vanner organisation. Not a
-    // secret: GitHub shows it to every user who signs in. Empty until the app
-    // exists; see docs/decisions/0004-sign-in-with-github.md.
-    "GITHUB_CLIENT_ID": "",
+    // The GitHub App "AMKS Vanner Website CMS" in the amks-vanner
+    // organisation. Not a secret: GitHub shows it to every user who signs in.
+    "GITHUB_CLIENT_ID": "Iv23lieQZZ7KT1YqmCBT",
     // Sites allowed to use the service.
     "ALLOWED_DOMAINS": "website.amks-vanner.workers.dev"
   }
