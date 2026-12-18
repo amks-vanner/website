@@ -43,6 +43,7 @@ gh issue view <n>
 
 ```sh
 gleam dev         # build, serve http://localhost:8000, rebuild and reload on changes
+gleam dev 8001    # the same on another port
 gleam test        # includes loading the real content/
 gleam run build   # writes dist/, runs Tailwind
 ```

@@ -1,6 +1,6 @@
 //// `gleam dev`: builds the site, serves `dist/` at http://localhost:8000, and
 //// rebuilds and reloads open pages whenever something in `content/`, `src/`
-//// or `assets/` changes.
+//// or `assets/` changes. `gleam dev 8001` serves on another port.
 ////
 //// Development only: this folder and its dependencies (mist, polly, shellout)
 //// never reach the production build.
@@ -9,6 +9,7 @@
 
 import amks_vanner_website_dev/builder
 import amks_vanner_website_dev/server
+import argv
 import gleam/erlang/process
 import gleam/int
 import gleam/io
@@ -17,9 +18,11 @@ import polly
 
 // CONSTANTS -------------------------------------------------------------------
 
-/// The port to serve on. The build's links point here too, whatever
-/// `SITE_URL` says, since this server only serves at the root.
-const port = 8000
+/// The port to serve on unless one is given. It is a bare argument rather
+/// than `--port`, which the `gleam` CLI rejects as one of its own options.
+/// The build's links point at the chosen port too, whatever `SITE_URL` says,
+/// since this server only serves at the root.
+const default_port = 8000
 
 const watched = ["content", "src", "assets"]
 
@@ -30,6 +33,25 @@ const poll_ms = 250
 // MAIN ------------------------------------------------------------------------
 
 pub fn main() -> Nil {
+  case port(argv.load().arguments) {
+    Ok(port) -> serve(port)
+    Error(Nil) -> fail("Usage: gleam dev [port]")
+  }
+}
+
+fn port(arguments: List(String)) -> Result(Int, Nil) {
+  case arguments {
+    [] -> Ok(default_port)
+    [value] ->
+      case int.parse(value) {
+        Ok(port) if port > 0 && port < 65_536 -> Ok(port)
+        Ok(_) | Error(Nil) -> Error(Nil)
+      }
+    _ -> Error(Nil)
+  }
+}
+
+fn serve(port: Int) -> Nil {
   let url = "http://localhost:" <> int.to_string(port)
 
   case builder.start(url) {

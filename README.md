@@ -12,6 +12,7 @@ Preview: <https://website.amks-vanner.workers.dev/>
 ```sh
 git submodule update --init   # the CMS sign-in Worker's code
 gleam dev         # preview at http://localhost:8000, rebuilt on every change
+gleam dev 8001    # the same on another port
 gleam test        # run the tests
 gleam run build   # generate the site into dist/
 ```
