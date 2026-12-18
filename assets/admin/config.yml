@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# Sveltia CMS configuration. Field names must match what the Gleam code in
+# src/amks_vanner_website/data/ reads, or the build fails on the next commit.
+# Reference: https://sveltiacms.app/en/docs
+
+backend:
+  name: github
+  repo: amks-vanner/website
+  branch: main
+  # "Sign in with GitHub" goes through this Worker (workers/cms-auth/).
+  base_url: https://sveltia-cms-auth.amks-vanner.workers.dev
+  commit_messages:
+    create: "content: create {{path}}"
+    update: "content: update {{path}}"
+    delete: "content: delete {{path}}"
+    uploadMedia: "content: upload {{path}}"
+    deleteMedia: "content: delete {{path}}"
+
+# The Gleam code reads an empty string as missing, but optional fields left
+# blank are cleaner left out of the file.
+output:
+  omit_empty_optional_fields: true
+
+# ASCII filenames, so "Årsmöte" becomes arsmote.
+slug:
+  encoding: ascii
+  clean_accents: true
+
+app_title: AMKS Vänner
+
+media_folder: assets/images/uploads
+public_folder: /images/uploads
+
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+collections:
+  # Read by src/amks_vanner_website/data/page.gleam.
+  - name: pages
+    label: Sidor
+    label_singular: Sida
+    description: >-
+      Webbplatsens sidor. Ändringar syns på webbplatsen efter någon minut.
+    format: toml-frontmatter
+    files:
+      - name: home
+        label: Startsida
+        file: content/pages/home.md
+        fields:
+          - { name: title, label: Titel, widget: string }
+          - name: summary
+            label: Beskrivning
+            widget: text
+            required: false
+            hint: >-
+              En eller två meningar som sökmotorer och länkförhandsvisningar
+              visar. Syns inte på själva sidan.
+          - { name: body, label: Text, widget: markdown }

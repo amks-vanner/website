@@ -1,0 +1,23 @@
+// The sign-in service for Sveltia CMS ("Sign in with GitHub"); see
+// docs/decisions/0004-sign-in-with-github.md. The code is the upstream/
+// submodule, https://github.com/sveltia/sveltia-cms-auth at a pinned commit.
+// Dependabot opens a pull request when upstream changes; read the diff before
+// merging, since this Worker holds the client secret and hands out tokens.
+//
+// GITHUB_CLIENT_SECRET is a Worker secret, set in the Cloudflare dashboard,
+// never here.
+{
+  "name": "sveltia-cms-auth",
+  "main": "upstream/src/index.js",
+  "compatibility_date": "2026-12-17",
+  "account_id": "7778aad6cccc15d3653599de4cb4fc52",
+  "workers_dev": true,
+  "vars": {
+    // The client ID of the GitHub App in the amks-vanner organisation. Not a
+    // secret: GitHub shows it to every user who signs in. Empty until the app
+    // exists; see docs/decisions/0004-sign-in-with-github.md.
+    "GITHUB_CLIENT_ID": "",
+    // Sites allowed to use the service.
+    "ALLOWED_DOMAINS": "website.amks-vanner.workers.dev"
+  }
+}
