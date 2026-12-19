@@ -67,7 +67,8 @@ their weight from size. Size utilities carry their line-height; don't add
 Files in `assets/images/logo/`: `amks-vanner-vapen.svg` (colour) and
 `-svart`, `-vit`, `-guld` variants, PNGs, and lockups with the name. On the
 site, the colour arms sit beside the name and are decorative (`alt=""`).
-Never stretch, recolour, rotate or shadow them; the colour arms never sit on
+Never stretch, recolour, rotate or shadow them. The white arms never sit on
+red (the shield turns white and the lyre red); the colour arms never sit on
 gold. Minimum 32px high on screen.
 
 ## Rules
