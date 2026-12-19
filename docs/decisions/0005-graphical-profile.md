@@ -12,7 +12,9 @@ lives in `assets/profil/index.html`, published at `/profil/`.
 ## Decision
 
 The arms were redrawn as a symmetric vector traced over the original, in
-colour, black, white and gold, with PNGs for Google Docs.
+colour and in black for black-and-white print, with PNGs for Google Docs.
+White and gold single-colour versions were drawn and dropped: they change
+the arms too much.
 
 Colours follow the band's uniform, Göta livgarde's m/1886: dark blue
 (`#1A2238`) as the frame, the red of the facings (`#B21C28`) for links and
