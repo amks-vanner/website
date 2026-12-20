@@ -39,6 +39,12 @@ pub type Teaser {
   Teaser(heading: String, text: String, button: String)
 }
 
+/// The page about AMK, with a heading over the list of its ensembles.
+///
+pub type Amk {
+  Amk(page: Page, ensembles_heading: String)
+}
+
 /// AMK's history: an introduction and a timeline, in the editors' order.
 ///
 pub type History {
@@ -83,7 +89,7 @@ pub type Pages {
   Pages(
     home: Home,
     concerts: Page,
-    amk: Page,
+    amk: Amk,
     history: History,
     association: Association,
     join: Join,
@@ -96,7 +102,7 @@ pub fn load(directory: String) -> Result(Pages, Error) {
   let read = fn(name) { entry.read(filepath.join(directory, name <> ".md")) }
   use home <- result.try(read("home") |> result.try(home))
   use concerts <- result.try(read("concerts") |> result.try(page))
-  use amk <- result.try(read("amk") |> result.try(page))
+  use amk <- result.try(read("amk") |> result.try(amk))
   use history <- result.try(read("history") |> result.try(history))
   use association <- result.try(read("association") |> result.try(association))
   use join <- result.try(read("join") |> result.try(join))
@@ -125,6 +131,13 @@ pub fn home(entry: Entry) -> Result(Home, Error) {
     body: entry.body_to_html(entry),
     join: Teaser(heading:, text:, button:),
   ))
+}
+
+pub fn amk(entry: Entry) -> Result(Amk, Error) {
+  use page <- result.try(page(entry))
+  use ensembles_heading <- result.try(entry.string(entry, "ensembles_heading"))
+
+  Ok(Amk(page:, ensembles_heading:))
 }
 
 pub fn history(entry: Entry) -> Result(History, Error) {

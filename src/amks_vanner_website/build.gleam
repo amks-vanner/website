@@ -87,7 +87,7 @@ fn frame(content: Content) -> Frame {
   Frame(
     menu: [
       MenuItem(route.Concerts, pages.concerts.menu_title),
-      MenuItem(route.Amk, pages.amk.menu_title),
+      MenuItem(route.Amk, pages.amk.page.menu_title),
       MenuItem(route.History, pages.history.page.menu_title),
       MenuItem(route.Association, pages.association.page.menu_title),
       MenuItem(route.Join, pages.join.page.menu_title),
@@ -128,7 +128,7 @@ fn render(
     ),
     page(
       route.Amk,
-      document.meta(pages.amk.title, pages.amk.summary, route.Amk),
+      document.meta(pages.amk.page.title, pages.amk.page.summary, route.Amk),
       amk.view(site, pages.amk, pages.history, content.ensembles),
     ),
     page(

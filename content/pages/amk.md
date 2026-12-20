@@ -1,6 +1,7 @@
 +++
 title = "Arméns musikkår"
 menu_title = "Om AMK"
+ensembles_heading = "Arméns musikkårs olika skepnader"
 summary = "Arméns musikkår, AMK, är Försvarsmaktens största musikkår och en del av Försvarsmusiken vid Livgardet."
 +++
 

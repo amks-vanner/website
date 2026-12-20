@@ -96,7 +96,18 @@ collections:
         label: Om AMK
         file: content/pages/amk.md
         preview_path: /om-amk/
-        fields: *page_fields
+        fields:
+          - { name: title, label: Rubrik, widget: string }
+          - name: menu_title
+            label: Namn i menyn
+            widget: string
+            hint: Kort, ett eller två ord.
+          - *summary_field
+          - { name: body, label: Text, widget: markdown, required: false }
+          - name: ensembles_heading
+            label: Rubrik över ensemblerna
+            widget: string
+            hint: Ensemblerna skrivs under Ensembler och listas under den här rubriken.
 
       - name: history
         label: Historia
@@ -238,8 +249,6 @@ collections:
         type: url
         required: false
         hint: Hela adressen, med https://. Ofta forsvarsmakten.se eller en biljettsajt.
-      - *image_field
-      - *image_alt_field
       - { name: body, label: Text, widget: markdown, required: false }
 
   # Read by src/amks_vanner_website/data/ensemble.gleam.
@@ -247,13 +256,11 @@ collections:
     label: Ensembler
     label_singular: Ensemble
     description: >-
-      AMKs ensembler. Visas på sidan Om AMK, och konserter kan ange vilken
+      AMKs ensembler. Listas på sidan Om AMK, och konserter kan ange vilken
       ensemble som spelar.
     folder: content/ensembles
     preview_path: /om-amk/
     slug: "{{title}}"
-    media_folder: /assets/images/ensembles
-    public_folder: /images/ensembles
     extension: md
     format: toml-frontmatter
     create: true
@@ -266,8 +273,6 @@ collections:
         value_type: int
         required: false
         hint: Lägst först på sidan. Utan nummer hamnar ensemblen sist, i bokstavsordning.
-      - *image_field
-      - *image_alt_field
       - { name: body, label: Text, widget: markdown, required: false }
 
   # Read by src/amks_vanner_website/data/settings.gleam.

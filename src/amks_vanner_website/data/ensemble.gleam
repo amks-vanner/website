@@ -1,6 +1,6 @@
 // IMPORTS ---------------------------------------------------------------------
 
-import amks_vanner_website/data/entry.{type Image}
+import amks_vanner_website/data/entry
 import amks_vanner_website/error.{type Error}
 import gleam/int
 import gleam/list
@@ -22,7 +22,6 @@ pub type Ensemble {
     /// Where the ensemble comes on the page: lowest first. Ensembles without
     /// one come last, by name.
     order: Option(Int),
-    image: Option(Image),
     /// HTML rendered from the Markdown body.
     body: String,
   )
@@ -39,14 +38,7 @@ pub fn load(directory: String) -> Result(List(Ensemble), Error) {
       let #(slug, source) = item
       use title <- result.try(entry.string(source, "title"))
       use order <- result.try(entry.optional_int(source, "order"))
-      use image <- result.try(entry.optional_image(source))
-      Ok(Ensemble(
-        slug:,
-        title:,
-        order:,
-        image:,
-        body: entry.body_to_html(source),
-      ))
+      Ok(Ensemble(slug:, title:, order:, body: entry.body_to_html(source)))
     }),
   )
 
