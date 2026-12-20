@@ -3,7 +3,8 @@
 // type scale (§03). Run: `npm install && node template.js` in this folder.
 const fs = require('fs');
 const { Document, Packer, Paragraph, TextRun, ImageRun, Header, Footer, AlignmentType,
-  BorderStyle, PageNumber, TabStopType, LevelFormat } = require('docx');
+  BorderStyle, PageNumber, LevelFormat, Table, TableRow, TableCell, WidthType,
+  VerticalAlign, TableLayoutType } = require('docx');
 
 const F = 'Libre Baskerville';
 const VAPENROCK = '1A2238', ROD = 'B21C28', BLACK = '161B2A', GRA = '535A6A';
@@ -14,6 +15,28 @@ const LOCKUP_HEIGHT = 80;
 const lockup = fs.readFileSync(`${__dirname}/../../assets/images/logo/amks-vanner-liggande.png`);
 
 const p = (text, opts = {}) => new Paragraph({ ...opts, children: [new TextRun(text)] });
+
+// Header and footer put their two parts at either margin with a borderless
+// table: Google Docs drops right-aligned tab stops when it converts the file.
+// A4 is 11906 wide, less the 1300 margins.
+const WIDTH = 11906 - 2 * 1300;
+const NONE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+const twoColumns = (left, right, bottom = NONE, verticalAlign = VerticalAlign.BOTTOM) => {
+  const cell = (children, width) => new TableCell({
+    children, width: { size: width, type: WidthType.DXA }, verticalAlign,
+    margins: { top: 0, bottom: 120, left: 0, right: 0 },
+    borders: { top: NONE, left: NONE, right: NONE, bottom },
+  });
+  return new Table({
+    width: { size: WIDTH, type: WidthType.DXA }, columnWidths: [WIDTH - 3600, 3600],
+    layout: TableLayoutType.FIXED,
+    borders: { top: NONE, bottom: NONE, left: NONE, right: NONE, insideHorizontal: NONE, insideVertical: NONE },
+    rows: [new TableRow({ children: [cell(left, WIDTH - 3600), cell(right, 3600)] })],
+  });
+};
+const small = (children, alignment = AlignmentType.LEFT) =>
+  new Paragraph({ alignment, spacing: { after: 0, line: 280 },
+    children: children.map(c => typeof c === 'string' ? new TextRun({ text: c, font: F, size: 18, color: GRA }) : c) });
 
 const doc = new Document({
   creator: 'AMKs Vänner',
@@ -45,23 +68,27 @@ const doc = new Document({
   sections: [{
     properties: { page: { margin: { top: 1440, bottom: 1300, left: 1300, right: 1300, header: 600, footer: 600 } } },
     headers: { default: new Header({ children: [
-      new Paragraph({
-        border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: ROD, space: 8 } },
-        children: [
+      twoColumns(
+        [new Paragraph({ spacing: { after: 0 }, children: [
           new ImageRun({ type: 'png', data: lockup, transformation: { width: Math.round(LOCKUP_HEIGHT * 1197 / 331), height: LOCKUP_HEIGHT },
             altText: { title: 'AMKs Vänner', description: 'AMKs Vänner', name: 'AMKs Vänner' } }),
-          new TextRun({ text: '  ·  Dokumentets namn', font: F, size: 18, color: GRA }),
-        ] }),
+        ] })],
+        [small(['Dokumentets namn'], AlignmentType.RIGHT)],
+        { style: BorderStyle.SINGLE, size: 12, color: ROD },
+        VerticalAlign.CENTER,
+      ),
+      new Paragraph({ spacing: { after: 0 }, children: [] }),
     ] }) },
     footers: { default: new Footer({ children: [
-      new Paragraph({ children: [
-        new TextRun({ text: 'AMKs Vänner · amksvanner@gmail.com', font: F, size: 18, color: GRA }),
-        new TextRun({ children: ['  ·  Sida ', PageNumber.CURRENT], font: F, size: 18, color: GRA }),
-      ] }),
+      twoColumns(
+        [small(['AMKs Vänner']), small(['amksvanner@gmail.com'])],
+        [small([new TextRun({ children: ['Sida ', PageNumber.CURRENT], font: F, size: 18, color: GRA })], AlignmentType.RIGHT)],
+      ),
     ] }) },
     children: [
       p('Dokumentets rubrik', { style: 'Title' }),
-      p('Datum · Författare', { style: 'Liten' }),
+      p('Datum', { style: 'Liten', spacing: { after: 0 } }),
+      p('Författare', { style: 'Liten' }),
       p('Inledning. Skriv en eller två meningar om vad dokumentet handlar om. Mallens formatmallar följer AMKs Vänners grafiska profil: Libre Baskerville, mörkblå rubriker, fet Rubrik 3 och brödtext i bläck.'),
       p('Rubrik 1', { style: 'Heading1' }),
       p('Brödtext i Normal text: 11 pt med radavstånd 1,4. Använd formatmallarna Rubrik, Rubrik 1–3 och Normal text i stället för att formatera texten för hand, så blir alla dokument enhetliga.'),
