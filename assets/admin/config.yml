@@ -29,6 +29,10 @@ slug:
 
 app_title: AMKs Vänner
 
+# The arms on the sign-in page and in the header, in colour (graphical profile §01).
+logo:
+  src: /images/logo/amks-vanner-vapen.svg
+
 media_folder: assets/images/uploads
 public_folder: /images/uploads
 
