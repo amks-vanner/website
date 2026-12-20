@@ -1,37 +1,30 @@
-import amks_vanner_website/data/page.{Page}
+import amks_vanner_website/data/entry
+import amks_vanner_website/data/page
 import amks_vanner_website/error
-import gleam/option.{None, Some}
 
-pub fn parse_test() {
-  let source =
-    "+++\ntitle = \"Hem\"\nsummary = \"Om oss\"\n+++\n\nHej **världen**.\n"
-
-  assert page.parse("home.md", source)
-    == Ok(Page(
-      title: "Hem",
-      summary: Some("Om oss"),
-      body: "<p>Hej <strong>världen</strong>.</p>\n",
-    ))
+pub fn embed_url_test() {
+  assert page.embed_url(
+      "https://docs.google.com/forms/d/e/abc/viewform?usp=sf_link",
+    )
+    == Ok("https://docs.google.com/forms/d/e/abc/viewform?embedded=true")
+  assert page.embed_url("https://docs.google.com/forms/d/abc/edit")
+    == Error(Nil)
+  assert page.embed_url("https://forms.gle/abc") == Error(Nil)
 }
 
-pub fn empty_summary_is_missing_test() {
-  let source = "+++\ntitle = \"Hem\"\nsummary = \"  \"\n+++\nText"
-  let assert Ok(parsed) = page.parse("home.md", source)
-  assert parsed.summary == None
+pub fn invalid_form_url_names_the_field_test() {
+  let assert Ok(source) =
+    entry.parse(
+      "join.md",
+      "+++\ntitle = \"Bli medlem\"\nmenu_title = \"Bli medlem\"\nform_url = \"https://forms.gle/x\"\n+++\n",
+    )
+  let assert Error(error.ContentInvalidField("join.md", "form_url", _)) =
+    page.join(source)
 }
 
-pub fn missing_title_test() {
-  assert page.parse("home.md", "+++\nsummary = \"x\"\n+++\nText")
-    == Error(error.ContentMissingField("home.md", "title"))
-}
-
-pub fn missing_front_matter_test() {
-  assert page.parse("home.md", "# Hem")
-    == Error(error.ContentMissingFrontMatter("home.md"))
-}
-
-/// The real content in `content/` must load, so a broken edit fails CI
-/// before it is deployed.
-pub fn content_loads_test() {
-  let assert Ok(_) = page.load("content/pages")
+pub fn page_needs_menu_title_test() {
+  let assert Ok(source) =
+    entry.parse("amk.md", "+++\ntitle = \"Om AMK\"\n+++\n")
+  assert page.page(source)
+    == Error(error.ContentMissingField("amk.md", "menu_title"))
 }

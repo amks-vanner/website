@@ -11,10 +11,15 @@ import tom
 ///
 pub type Error {
   ContentCouldNotBeRead(path: String, reason: simplifile.FileError)
+  ContentCouldNotBeListed(path: String, reason: simplifile.FileError)
+  ContentUnexpectedFile(path: String)
+  ContentInvalidToml(path: String, reason: tom.ParseError)
   ContentMissingFrontMatter(path: String)
   ContentInvalidFrontMatter(path: String, reason: tom.ParseError)
   ContentMissingField(path: String, field: String)
   ContentInvalidField(path: String, field: String, expected: String)
+  ContentConcertNameWithoutDate(path: String)
+  ContentUnknownEnsemble(path: String, ensemble: String)
   OutputCouldNotBeCleared(path: String, reason: simplifile.FileError)
   OutputCouldNotBeWritten(path: String, reason: simplifile.FileError)
   AssetsCouldNotBeCopied(reason: simplifile.FileError)
@@ -27,6 +32,12 @@ pub fn to_string(error: Error) -> String {
   case error {
     ContentCouldNotBeRead(path:, reason:) ->
       "Could not read " <> path <> ": " <> simplifile.describe_error(reason)
+    ContentCouldNotBeListed(path:, reason:) ->
+      "Could not list " <> path <> ": " <> simplifile.describe_error(reason)
+    ContentUnexpectedFile(path:) ->
+      path <> " is not a Markdown (.md) file; move or remove it."
+    ContentInvalidToml(path:, reason:) ->
+      path <> " is not valid TOML: " <> parse_error_to_string(reason)
     ContentMissingFrontMatter(path:) ->
       path <> " must start with front matter between two `+++` lines."
     ContentInvalidFrontMatter(path:, reason:) ->
@@ -35,6 +46,13 @@ pub fn to_string(error: Error) -> String {
       path <> " is missing the required field `" <> field <> "`."
     ContentInvalidField(path:, field:, expected:) ->
       path <> ": the field `" <> field <> "` should be " <> expected <> "."
+    ContentConcertNameWithoutDate(path:) ->
+      path <> " must be named after the concert's date: YYYY-MM-DD-name.md."
+    ContentUnknownEnsemble(path:, ensemble:) ->
+      path
+      <> " names the ensemble `"
+      <> ensemble
+      <> "`, which is not in content/ensembles/."
     OutputCouldNotBeCleared(path:, reason:) ->
       "Could not remove the previous build in "
       <> path

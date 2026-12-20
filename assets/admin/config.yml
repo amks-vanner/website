@@ -54,9 +54,11 @@ collections:
       - name: home
         label: Startsida
         file: content/pages/home.md
+        preview_path: /
         fields:
-          - { name: title, label: Titel, widget: string }
-          - name: summary
+          - { name: title, label: Rubrik, widget: string }
+          - &summary_field
+            name: summary
             label: Beskrivning
             widget: text
             required: false
@@ -64,3 +66,225 @@ collections:
               En eller två meningar som sökmotorer och länkförhandsvisningar
               visar. Syns inte på själva sidan.
           - { name: body, label: Text, widget: markdown }
+          - name: join_heading
+            label: Bli medlem – rubrik
+            widget: string
+            hint: Rutan längst ner på startsidan, som länkar till Bli medlem.
+          - name: join_text
+            label: Bli medlem – text
+            widget: text
+            hint: Ett par meningar, utan formatering eller länkar. Knappen är länken.
+          - { name: join_button, label: Bli medlem – knapptext, widget: string }
+
+      - name: concerts
+        label: Konserter
+        file: content/pages/concerts.md
+        preview_path: /konserter/
+        fields: &page_fields
+          - { name: title, label: Rubrik, widget: string }
+          - name: menu_title
+            label: Namn i menyn
+            widget: string
+            hint: Kort, ett eller två ord.
+          - *summary_field
+          - name: body
+            label: Text
+            widget: markdown
+            required: false
+
+      - name: amk
+        label: Om AMK
+        file: content/pages/amk.md
+        preview_path: /om-amk/
+        fields: *page_fields
+
+      - name: history
+        label: Historia
+        file: content/pages/history.md
+        preview_path: /om-amk/historia/
+        fields:
+          - { name: title, label: Rubrik, widget: string }
+          - name: menu_title
+            label: Namn i menyn
+            widget: string
+            hint: Kort, ett eller två ord.
+          - *summary_field
+          - name: body
+            label: Inledning
+            widget: markdown
+            required: false
+          - name: events
+            label: Tidslinje
+            label_singular: Händelse
+            widget: list
+            summary: "{{fields.year}} – {{fields.title}}"
+            hint: Visas i den ordning de står här, äldst först.
+            fields:
+              - name: year
+                label: År
+                widget: string
+                hint: Till exempel 1982, eller 1990-talet.
+              - { name: title, label: Rubrik, widget: string }
+              - { name: text, label: Text, widget: markdown, required: false }
+              - &image_field
+                name: image
+                label: Bild
+                widget: image
+                required: false
+                hint: Bilden görs om till WebP och krymps automatiskt.
+              - &image_alt_field
+                name: image_alt
+                label: Bildbeskrivning
+                widget: string
+                required: false
+                hint: >-
+                  Krävs när det finns en bild: vad den visar, för den som
+                  inte ser den.
+
+      - name: association
+        label: Föreningen
+        file: content/pages/association.md
+        preview_path: /foreningen/
+        fields:
+          - { name: title, label: Rubrik, widget: string }
+          - name: menu_title
+            label: Namn i menyn
+            widget: string
+            hint: Kort, ett eller två ord.
+          - *summary_field
+          - { name: body, label: Text, widget: markdown, required: false }
+          - name: statutes
+            label: Stadgar (PDF)
+            widget: file
+            required: false
+            media_folder: /assets/files
+            public_folder: /files
+            hint: Visas som en länk på sidan. E-postadressen under Kontakt hämtas från Inställningar.
+
+      - name: join
+        label: Bli medlem
+        file: content/pages/join.md
+        preview_path: /bli-medlem/
+        fields:
+          - { name: title, label: Rubrik, widget: string }
+          - name: menu_title
+            label: Namn i menyn
+            widget: string
+            hint: Kort, ett eller två ord.
+          - *summary_field
+          - name: body
+            label: Text
+            widget: markdown
+            required: false
+            hint: >-
+              Visas före formuläret: avgift, vad medlemskapet ger, och vad
+              uppgifterna i formuläret används till.
+          - name: form_url
+            label: Länk till formuläret
+            widget: string
+            required: false
+            pattern:
+              - '^https://docs\.google\.com/forms/d/e/[^/?]+/viewform'
+              - >-
+                Använd länken som formuläret har när man fyller i det: den
+                börjar med https://docs.google.com/forms/d/e/ och innehåller
+                /viewform. Korta forms.gle-länkar fungerar inte.
+            hint: >-
+              Öppna formuläret i Google Forms, välj Skicka och fliken med
+              länken, och klistra in hela länken (inte den förkortade).
+              Lämna tomt för att bara visa texten.
+
+  # Read by src/amks_vanner_website/data/concert.gleam.
+  - name: concerts
+    label: Konserter
+    label_singular: Konsert
+    description: >-
+      AMKs konserter. Kommande visas på startsidan och under Konserter;
+      passerade flyttas automatiskt till Tidigare konserter natten efter.
+    folder: content/concerts
+    preview_path: /konserter/{{slug}}/
+    slug: "{{start | date('YYYY-MM-DD')}}-{{title}}"
+    media_folder: /assets/images/concerts
+    public_folder: /images/concerts
+    extension: md
+    format: toml-frontmatter
+    create: true
+    sortable_fields: [title, start]
+    summary: "{{start | date('YYYY-MM-DD')}} {{title}}"
+    fields:
+      - { name: title, label: Titel, widget: string }
+      - name: summary
+        label: Sammanfattning
+        widget: text
+        required: false
+        hint: En eller två meningar som visas i konsertlistan.
+      - name: start
+        label: Datum och tid
+        widget: datetime
+        hint: Datumet blir en del av filnamnet.
+      - { name: venue, label: Plats, widget: string, hint: "Lokal och ort, till exempel Berwaldhallen, Stockholm." }
+      - name: ensemble
+        label: Ensemble
+        widget: relation
+        collection: ensembles
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+        hint: Lämna tomt när hela musikkåren spelar eller det inte är känt.
+      - name: link
+        label: Länk till biljetter eller mer information
+        widget: string
+        type: url
+        required: false
+        hint: Hela adressen, med https://. Ofta forsvarsmakten.se eller en biljettsajt.
+      - *image_field
+      - *image_alt_field
+      - { name: body, label: Text, widget: markdown, required: false }
+
+  # Read by src/amks_vanner_website/data/ensemble.gleam.
+  - name: ensembles
+    label: Ensembler
+    label_singular: Ensemble
+    description: >-
+      AMKs ensembler. Visas på sidan Om AMK, och konserter kan ange vilken
+      ensemble som spelar.
+    folder: content/ensembles
+    preview_path: /om-amk/
+    slug: "{{title}}"
+    media_folder: /assets/images/ensembles
+    public_folder: /images/ensembles
+    extension: md
+    format: toml-frontmatter
+    create: true
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Namn, widget: string }
+      - name: order
+        label: Ordning
+        widget: number
+        value_type: int
+        required: false
+        hint: Lägst först på sidan. Utan nummer hamnar ensemblen sist, i bokstavsordning.
+      - *image_field
+      - *image_alt_field
+      - { name: body, label: Text, widget: markdown, required: false }
+
+  # Read by src/amks_vanner_website/data/settings.gleam.
+  - name: settings
+    label: Inställningar
+    description: Föreningens kontaktuppgifter, som visas i sidfoten och på sidan Föreningen.
+    format: toml
+    files:
+      - name: settings
+        label: Kontaktuppgifter
+        file: content/settings.toml
+        fields:
+          - name: email
+            label: E-post
+            widget: string
+            type: email
+            required: false
+            hint: Föreningens gemensamma adress. Skriv aldrig en medlems egen adress här.
+          - { name: facebook, label: Facebook, widget: string, type: url, required: false }
+          - { name: instagram, label: Instagram, widget: string, type: url, required: false }

@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  # Nightly, so a concert moves from upcoming to past the day after it.
+  schedule:
+    - cron: "0 2 * * *"
   workflow_dispatch:
 
 permissions:

@@ -9,6 +9,13 @@ import gleam/string
 ///
 pub type Route {
   Home
+  Concerts
+  /// One concert, by its file name without `.md`: `2027-03-14-varkonsert`.
+  Concert(slug: String)
+  Amk
+  History
+  Association
+  Join
 }
 
 // QUERIES ---------------------------------------------------------------------
@@ -18,6 +25,12 @@ pub type Route {
 pub fn path(route: Route) -> String {
   case route {
     Home -> "/"
+    Concerts -> "/konserter/"
+    Concert(slug:) -> "/konserter/" <> slug <> "/"
+    Amk -> "/om-amk/"
+    History -> "/om-amk/historia/"
+    Association -> "/foreningen/"
+    Join -> "/bli-medlem/"
   }
 }
 

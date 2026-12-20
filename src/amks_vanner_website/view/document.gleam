@@ -1,5 +1,7 @@
 // IMPORTS ---------------------------------------------------------------------
 
+import amks_vanner_website/data/entry.{type Image}
+import amks_vanner_website/data/settings.{type Settings}
 import amks_vanner_website/route.{type Route}
 import amks_vanner_website/site.{type Site}
 import gleam/list
@@ -14,6 +16,18 @@ pub type Meta {
   Meta(title: String, description: String, route: Route)
 }
 
+/// What every page shares: the menu and the contact details in the footer.
+///
+pub type Frame {
+  Frame(menu: List(MenuItem), settings: Settings)
+}
+
+/// A page in the menu. Concert pages count as part of the concerts page.
+///
+pub type MenuItem {
+  MenuItem(route: Route, label: String)
+}
+
 // CONSTANTS -------------------------------------------------------------------
 
 pub const site_name = "AMKs Vänner"
@@ -22,10 +36,15 @@ pub const site_name = "AMKs Vänner"
 
 /// A complete HTML page: head metadata, header, the given body, and footer.
 ///
-pub fn view(site: Site, meta: Meta, body: List(Element(a))) -> Element(a) {
+pub fn view(
+  site: Site,
+  frame: Frame,
+  meta: Meta,
+  body: List(Element(a)),
+) -> Element(a) {
   html.html([attribute.lang("sv")], [
     head(site, meta),
-    layout(site, body),
+    layout(site, frame, Some(meta.route), body),
   ])
 }
 
@@ -33,7 +52,7 @@ pub fn view(site: Site, meta: Meta, body: List(Element(a))) -> Element(a) {
 /// `wrangler.jsonc`). Every link in it is absolute, since it is served at
 /// whatever path was missing.
 ///
-pub fn not_found(site: Site) -> Element(a) {
+pub fn not_found(site: Site, frame: Frame) -> Element(a) {
   html.html([attribute.lang("sv")], [
     html.head([], [
       html.meta([attribute.charset("utf-8")]),
@@ -46,7 +65,7 @@ pub fn not_found(site: Site) -> Element(a) {
       icons_and_styles(site),
       analytics(site.analytics_token),
     ]),
-    layout(site, [
+    layout(site, frame, None, [
       html.h1([attribute.class("mb-4 text-h1")], [
         html.text("Sidan finns inte"),
       ]),
@@ -83,7 +102,73 @@ pub fn prose(
 pub fn full_title(meta: Meta) -> String {
   case meta.route {
     route.Home -> site_name
+    route.Concerts
+    | route.Concert(..)
+    | route.Amk
+    | route.History
+    | route.Association
+    | route.Join -> meta.title <> " – " <> site_name
   }
+}
+
+/// A page's metadata from its CMS title and summary.
+///
+pub fn meta(title: String, summary: Option(String), route: Route) -> Meta {
+  Meta(title:, description: option.unwrap(summary, ""), route:)
+}
+
+/// A picture uploaded through the CMS. Its path is from the site root, as the
+/// CMS writes it, so it gets the site's base path.
+///
+pub fn image(site: Site, image: Image, class: String) -> Element(a) {
+  html.img([
+    attribute.src(route.asset(site, image.src)),
+    attribute.alt(image.alt),
+    attribute.attribute("loading", "lazy"),
+    attribute.class(class),
+  ])
+}
+
+/// A page's title and the introduction written in the CMS.
+///
+pub fn page_intro(title: String, body: String) -> Element(a) {
+  html.div([attribute.class("mb-12")], [
+    html.h1([attribute.class("mb-6 text-h1")], [html.text(title)]),
+    prose([], body),
+  ])
+}
+
+/// A link styled as the site's red button.
+///
+pub fn button(href: String, label: String) -> Element(a) {
+  html.a(
+    [
+      attribute.href(href),
+      attribute.class(
+        "inline-block rounded-sm bg-primary px-5 py-3 text-label uppercase text-primary-content hover:bg-primary-hover",
+      ),
+    ],
+    [html.text(label)],
+  )
+}
+
+/// A text link in the site's red.
+///
+pub fn link(
+  attributes: List(attribute.Attribute(a)),
+  href: String,
+  label: String,
+) -> Element(a) {
+  html.a(
+    [
+      attribute.href(href),
+      attribute.class(
+        "text-primary underline underline-offset-3 hover:text-primary-hover",
+      ),
+      ..attributes
+    ],
+    [html.text(label)],
+  )
 }
 
 // HEAD ------------------------------------------------------------------------
@@ -187,10 +272,15 @@ fn analytics(token: Option(String)) -> Element(a) {
 
 // BODY ------------------------------------------------------------------------
 
-fn layout(site: Site, body: List(Element(a))) -> Element(a) {
+fn layout(
+  site: Site,
+  frame: Frame,
+  current: Option(Route),
+  body: List(Element(a)),
+) -> Element(a) {
   html.body([attribute.class("flex min-h-screen flex-col")], [
     skip_link(),
-    header(site),
+    header(site, frame.menu, current),
     html.main(
       [
         attribute.id("main"),
@@ -198,7 +288,7 @@ fn layout(site: Site, body: List(Element(a))) -> Element(a) {
       ],
       body,
     ),
-    footer(),
+    footer(frame.settings),
   ])
 }
 
@@ -215,22 +305,77 @@ fn skip_link() -> Element(a) {
 }
 
 /// The red rule under the dark blue header echoes the red facings on the
-/// band's dark blue tunic (graphical profile §02).
+/// band's dark blue tunic (graphical profile §02). Links on the dark blue
+/// get a silver focus ring: the red one is too faint there.
 ///
-fn header(site: Site) -> Element(a) {
+fn header(
+  site: Site,
+  menu: List(MenuItem),
+  current: Option(Route),
+) -> Element(a) {
   html.header([attribute.class("border-b-4 border-primary bg-neutral")], [
-    html.div([attribute.class("mx-auto max-w-3xl px-4 py-3")], [
-      html.a(
-        [
-          attribute.href(route.href(site, route.Home)),
-          attribute.class(
-            "inline-flex items-center gap-3 text-h3 text-neutral-content",
+    html.div(
+      [
+        attribute.class(
+          "mx-auto flex max-w-3xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between",
+        ),
+      ],
+      [
+        html.a(
+          [
+            attribute.href(route.href(site, route.Home)),
+            attribute.class(
+              "inline-flex shrink-0 items-center gap-3 text-h3 whitespace-nowrap text-neutral-content focus-visible:outline-accent",
+            ),
+          ],
+          [logo(site), html.text(site_name)],
+        ),
+        html.nav([attribute.aria_label("Huvudmeny")], [
+          html.ul(
+            [attribute.class("flex flex-wrap gap-x-4 gap-y-1")],
+            list.map(menu, fn(item) { menu_link(site, item, current) }),
           ),
-        ],
-        [logo(site), html.text(site_name)],
-      ),
-    ]),
+        ]),
+      ],
+    ),
   ])
+}
+
+fn menu_link(site: Site, item: MenuItem, current: Option(Route)) -> Element(a) {
+  let state = case is_current(item.route, current) {
+    True -> [
+      attribute.attribute("aria-current", "page"),
+      attribute.class("border-accent"),
+    ]
+    False -> [attribute.class("border-transparent")]
+  }
+  html.li([], [
+    html.a(
+      [
+        attribute.href(route.href(site, item.route)),
+        attribute.class(
+          "inline-block border-b-2 py-1 text-label uppercase text-neutral-content hover:border-accent focus-visible:outline-accent",
+        ),
+        ..state
+      ],
+      [html.text(item.label)],
+    ),
+  ])
+}
+
+/// A concert's page belongs to the concerts menu item.
+///
+fn is_current(item: Route, current: Option(Route)) -> Bool {
+  case current {
+    None -> False
+    Some(route.Concert(..)) -> item == route.Concerts
+    Some(route.Home)
+    | Some(route.Concerts)
+    | Some(route.Amk)
+    | Some(route.History)
+    | Some(route.Association)
+    | Some(route.Join) -> Some(item) == current
+  }
 }
 
 /// Decorative: the site name always sits beside it.
@@ -245,15 +390,45 @@ fn logo(site: Site) -> Element(a) {
   ])
 }
 
-fn footer() -> Element(a) {
+fn footer(settings: Settings) -> Element(a) {
+  let email =
+    option.map(settings.email, fn(email) { #(email, "mailto:" <> email) })
+  let links =
+    [
+      email,
+      option.map(settings.facebook, fn(url) { #("Facebook", url) }),
+      option.map(settings.instagram, fn(url) { #("Instagram", url) }),
+    ]
+    |> option.values
+
   html.footer([attribute.class("bg-neutral")], [
-    html.p(
+    html.div(
       [
         attribute.class(
-          "mx-auto max-w-3xl px-4 py-6 text-small text-muted-inverse",
+          "mx-auto flex max-w-3xl flex-col gap-2 px-4 py-8 text-small text-muted-inverse md:flex-row md:justify-between",
         ),
       ],
-      [html.text(site_name)],
+      [
+        html.p([], [html.text(site_name)]),
+        html.ul(
+          [attribute.class("flex flex-wrap gap-x-5 gap-y-2")],
+          list.map(links, fn(link) {
+            html.li([], [footer_link(link.1, link.0)])
+          }),
+        ),
+      ],
     ),
   ])
+}
+
+fn footer_link(href: String, label: String) -> Element(a) {
+  html.a(
+    [
+      attribute.href(href),
+      attribute.class(
+        "text-neutral-content underline underline-offset-3 hover:text-muted-inverse focus-visible:outline-accent",
+      ),
+    ],
+    [html.text(label)],
+  )
 }

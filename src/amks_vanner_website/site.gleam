@@ -3,6 +3,8 @@
 import envoy
 import gleam/option.{type Option, None, Some}
 import gleam/string
+import gleam/time/calendar.{type Date}
+import gleam/time/timestamp
 import gleam/uri
 
 // TYPES -----------------------------------------------------------------------
@@ -20,6 +22,9 @@ pub type Site {
     /// The Cloudflare Web Analytics site token. Without one, no analytics
     /// script is added.
     analytics_token: Option(String),
+    /// The day the site is built. Concerts before it are listed as past, so
+    /// the site is rebuilt every night.
+    today: Date,
   )
 }
 
@@ -42,13 +47,17 @@ pub fn from_environment() -> Site {
     Ok("") | Error(Nil) -> None
     Ok(token) -> Some(token)
   }
+  let #(today, _) =
+    timestamp.system_time()
+    |> timestamp.to_calendar(calendar.local_offset())
 
-  new(url:, analytics_token:)
+  new(url:, analytics_token:, today:)
 }
 
 pub fn new(
   url url: String,
   analytics_token analytics_token: Option(String),
+  today today: Date,
 ) -> Site {
   let url = trim_trailing_slash(url)
   let base_path = case uri.parse(url) {
@@ -56,7 +65,7 @@ pub fn new(
     Error(Nil) -> ""
   }
 
-  Site(url:, base_path:, analytics_token:)
+  Site(url:, base_path:, analytics_token:, today:)
 }
 
 fn trim_trailing_slash(path: String) -> String {
