@@ -155,6 +155,7 @@
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
   /* Tables scroll inside the page on narrow screens instead of widening it. */
   .table-scroll { overflow-x: auto; }
+  .table-scroll:focus-visible { outline: 2px solid var(--rod); outline-offset: 2px; }
   th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linje); vertical-align: top; }
   th { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gra); }
   .pair { display: inline-block; padding: 4px 12px; border-radius: 4px; font-weight: 700; min-width: min(180px, 100%); }
@@ -364,7 +365,7 @@
 
   <h3 style="margin-top:48px">Text som går att läsa</h3>
   <p class="lead">Text ska ha minst kontrasten 4,5:1 mot bakgrunden (WCAG AA).</p>
-  <div class="table-scroll"><table>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Kontrasttabell"><table>
     <thead><tr><th>Text på bakgrund</th><th>Kontrast</th><th>Får användas</th></tr></thead>
     <tbody>
       <tr><td><span class="pair" style="background:var(--bas);color:var(--black);border:1px solid var(--linje)">Bläck på bas</span></td><td>16,4</td><td class="ok">All text</td></tr>
@@ -420,7 +421,7 @@
   </div>
 
   <h3 style="margin-top:40px">Hierarki</h3>
-  <div class="table-scroll"><table>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Typografisk hierarki"><table>
     <thead><tr><th>Nivå</th><th>Webben</th><th>Google Dokument</th><th>Utseende</th></tr></thead>
     <tbody>
       <tr><td style="font-size:26px;line-height:1.15;color:var(--vapenrock)">Titel</td><td>44 px</td><td>Rubrik: 26 pt</td><td>Normal, vapenrock</td></tr>
