@@ -101,6 +101,8 @@
   .section-num { color: var(--rod); font-size: 20px; font-weight: 700; }
   .lead { max-width: 64ch; margin-bottom: 32px; }
   .grid { display: grid; gap: 24px; }
+  /* Grid items may shrink below their content, so wide lockups can't push the page sideways. */
+  .grid > * { min-width: 0; }
   .g2 { grid-template-columns: repeat(2, 1fr); }
   .g4 { grid-template-columns: repeat(4, 1fr); }
   .g3 { grid-template-columns: repeat(3, 1fr); }
@@ -129,8 +131,8 @@
   .lockup { display: inline-flex; align-items: center; gap: 0.55em; font-family: var(--font); font-weight: 400;
     letter-spacing: 0.04em; line-height: 1; color: var(--vapenrock); white-space: nowrap; }
   .lockup img { height: 2.3em; width: auto; }
-  .lockup-row { font-size: 36px; padding: 0.35em 0.45em; }
-  .lockup-stack { flex-direction: column; gap: 0.45em; font-size: 32px; padding: 0.4em 0.6em; }
+  .lockup-row { font-size: clamp(20px, 6.5vw, 36px); padding: 0.35em 0.45em; }
+  .lockup-stack { flex-direction: column; gap: 0.45em; font-size: clamp(22px, 7vw, 32px); padding: 0.4em 0.6em; }
   .lockup-stack img { height: 3.8em; }
   .lockup.on-dark { color: var(--ljus); }
 
@@ -151,14 +153,18 @@
   .swatch-small .swatch-chip { height: 80px; font-size: 16px; }
 
   table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  /* Tables scroll inside the page on narrow screens instead of widening it. */
+  .table-scroll { overflow-x: auto; }
   th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linje); vertical-align: top; }
   th { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gra); }
-  .pair { display: inline-block; padding: 4px 12px; border-radius: 4px; font-weight: 700; min-width: 180px; }
+  .pair { display: inline-block; padding: 4px 12px; border-radius: 4px; font-weight: 700; min-width: min(180px, 100%); }
   .ok { color: #24502A; font-weight: 700; }
   .no { color: var(--morkrod); font-weight: 700; }
 
   /* ── Type ── */
   .specimen { border-top: 1px solid var(--linje); padding: 24px 0; display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
+  .specimen > * { min-width: 0; }
+  .specimen p { overflow-wrap: anywhere; }
   .specimen .meta { font-size: 14px; color: var(--gra); }
   .specimen .meta strong { display: block; color: var(--vapenrock); }
   @media (max-width: 760px) { .specimen { grid-template-columns: 1fr; gap: 8px; } }
@@ -358,7 +364,7 @@
 
   <h3 style="margin-top:48px">Text som går att läsa</h3>
   <p class="lead">Text ska ha minst kontrasten 4,5:1 mot bakgrunden (WCAG AA).</p>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>Text på bakgrund</th><th>Kontrast</th><th>Får användas</th></tr></thead>
     <tbody>
       <tr><td><span class="pair" style="background:var(--bas);color:var(--black);border:1px solid var(--linje)">Bläck på bas</span></td><td>16,4</td><td class="ok">All text</td></tr>
@@ -377,7 +383,7 @@
       <tr><td><span class="pair" style="background:var(--vapenrock);color:var(--gra)">Grå på vapenrock</span></td><td>2,3</td><td class="no">Aldrig – använd ljusgrå</td></tr>
       <tr><td><span class="pair" style="background:var(--bas);color:var(--silver);border:1px solid var(--linje)">Silver på bas</span></td><td>1,6</td><td class="no">Aldrig – silver hör till det mörka</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p class="note" style="margin-top:12px">Dokument och trycksaker har vitt papper; samma regler
     gäller som för bas.</p>
 </section>
@@ -414,7 +420,7 @@
   </div>
 
   <h3 style="margin-top:40px">Hierarki</h3>
-  <table>
+  <div class="table-scroll"><table>
     <thead><tr><th>Nivå</th><th>Webben</th><th>Google Dokument</th><th>Utseende</th></tr></thead>
     <tbody>
       <tr><td style="font-size:26px;line-height:1.15;color:var(--vapenrock)">Titel</td><td>44 px</td><td>Rubrik: 26 pt</td><td>Normal, vapenrock</td></tr>
@@ -424,7 +430,7 @@
       <tr><td>Brödtext</td><td>17 px, radavstånd 1,65</td><td>Normal text: 11 pt, radavstånd 1,4</td><td>Normal, bläck</td></tr>
       <tr><td style="font-size:13px;color:var(--gra)">Liten text</td><td>14 px</td><td>9 pt</td><td>Normal, grå</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p class="note" style="margin-top:12px">Libre Baskerville är stor för sin grad, därför är
     brödtexten 17 px på webben och 11 pt i dokument. Gå aldrig under 14 px på skärm.</p>
 
