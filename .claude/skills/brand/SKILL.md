@@ -70,8 +70,8 @@ site, the colour arms sit beside the name and are decorative (`alt=""`).
 Never stretch, recolour, rotate or shadow them. Use colour, or black where
 colour is impossible; never white or gold, which change the arms too much.
 The colour arms never sit on gold. Minimum 32px high on screen and 16 mm
-in print, alone or with the name; smaller, leave them out. In the lockup
-the arms are about three times the capital height.
+in print, alone or with the name; smaller, leave them out. The arms are about three
+times the capital height in the horizontal lockup, five in the stacked one.
 
 ## Rules
 
