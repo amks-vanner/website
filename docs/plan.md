@@ -5,8 +5,20 @@ behind each choice are in `docs/decisions/`.
 
 ## The site
 
-A public website for AMKs Vänner, in Swedish. For now it is one page, the
-start page (`/`), written in `content/pages/home.md`.
+A public website for AMKs Vänner, in Swedish, with five sections in the menu
+([0006](decisions/0006-site-structure.md)). All text is edited in the CMS.
+
+| Section | Address | Content |
+|---|---|---|
+| Start | `/` | `content/pages/home.md`, the next three concerts, an invitation to join |
+| Konserter | `/konserter/` | upcoming and every past concert, a page each: `content/concerts/` |
+| Om AMK | `/om-amk/` | the band, then a section per ensemble: `content/ensembles/` |
+| Historia | `/om-amk/historia/` | an introduction and a timeline |
+| Föreningen | `/foreningen/` | the association, statutes, the shared email address |
+| Bli medlem | `/bli-medlem/` | text and the embedded Google Form |
+
+Contact details and social links are in `content/settings.toml`. The site
+rebuilds every night so concerts move to the past by themselves.
 
 The graphical profile, at `/profil/` (`assets/profil/index.html`), is the
 association's: the arms, the uniform's dark blue and red, and Libre
