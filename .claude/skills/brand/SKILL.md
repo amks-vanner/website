@@ -65,7 +65,7 @@ their weight from size. Size utilities carry their line-height; don't add
 ## Logo
 
 Files in `assets/images/logo/`: `amks-vanner-vapen.svg` (colour) and
-a black `-svart` variant, PNGs, and lockups with the name. On the
+a black `-svart` variant (black shield, white lyre), PNGs, and lockups with the name. On the
 site, the colour arms sit beside the name and are decorative (`alt=""`).
 Never stretch, recolour, rotate or shadow them. Use colour, or black where
 colour is impossible; never white or gold, which change the arms too much.
