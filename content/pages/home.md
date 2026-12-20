@@ -6,5 +6,4 @@ join_text = "Medlemskapet är kostnadsfritt, och det räcker med ditt namn och d
 join_button = "Bli medlem"
 +++
 
-Det här är startsidan. Texten skrivs i Markdown och kan redigeras direkt i
-filen eller i CMS:et under `/admin/`.
+Hej jag heter Kajsa
