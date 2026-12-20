@@ -7,8 +7,10 @@ const { Document, Packer, Paragraph, TextRun, ImageRun, Header, Footer, Alignmen
 
 const F = 'Libre Baskerville';
 const VAPENROCK = '1A2238', ROD = 'B21C28', BLACK = '161B2A', GRA = '535A6A';
-// The horizontal lockup, 1197 × 331 px: 2.1 cm high, so the arms are the
+// The horizontal lockup, 1197 × 331 px. 80 px (21.2 mm) high, the arms,
+// which fill 253 of its 331 rows, print at 16.2 mm: just over the
 // profile's 16 mm print minimum.
+const LOCKUP_HEIGHT = 80;
 const lockup = fs.readFileSync(`${__dirname}/../../assets/images/logo/amks-vanner-liggande.png`);
 
 const p = (text, opts = {}) => new Paragraph({ ...opts, children: [new TextRun(text)] });
@@ -46,7 +48,7 @@ const doc = new Document({
       new Paragraph({
         border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: ROD, space: 8 } },
         children: [
-          new ImageRun({ type: 'png', data: lockup, transformation: { width: 287, height: 79 },
+          new ImageRun({ type: 'png', data: lockup, transformation: { width: Math.round(LOCKUP_HEIGHT * 1197 / 331), height: LOCKUP_HEIGHT },
             altText: { title: 'AMKs Vänner', description: 'AMKs Vänner', name: 'AMKs Vänner' } }),
           new TextRun({ text: '  ·  Dokumentets namn', font: F, size: 18, color: GRA }),
         ] }),
@@ -60,7 +62,7 @@ const doc = new Document({
     children: [
       p('Dokumentets rubrik', { style: 'Title' }),
       p('Datum · Författare', { style: 'Liten' }),
-      p('Inledning. Skriv en eller två meningar om vad dokumentet handlar om. Mallens formatmallar följer AMKs Vänners grafiska profil: Libre Baskerville, mörkblå rubriker och svart brödtext.'),
+      p('Inledning. Skriv en eller två meningar om vad dokumentet handlar om. Mallens formatmallar följer AMKs Vänners grafiska profil: Libre Baskerville, mörkblå rubriker, fet Rubrik 3 och brödtext i bläck.'),
       p('Rubrik 1', { style: 'Heading1' }),
       p('Brödtext i Normal text: 11 pt med radavstånd 1,4. Använd formatmallarna Rubrik, Rubrik 1–3 och Normal text i stället för att formatera texten för hand, så blir alla dokument enhetliga.'),
       p('Rubrik 2', { style: 'Heading2' }),
