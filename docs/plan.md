@@ -23,7 +23,9 @@ rebuilds every night so concerts move to the past by themselves.
 The graphical profile, at `/profil/` (`assets/profil/index.html`), is the
 association's: the arms, the uniform's dark blue and red, and Libre
 Baskerville, for the site, Google Docs and print
-([0005](decisions/0005-graphical-profile.md)). Logo files are in
+([0005](decisions/0005-graphical-profile.md)). Documents start from its
+template, and the membership form follows it too
+([0007](decisions/0007-documents-and-forms.md)). Logo files are in
 `assets/images/logo/`.
 
 ## How it is built

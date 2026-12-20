@@ -69,12 +69,19 @@ a black `-svart` variant (black shield, white lyre), PNGs, and lockups with the 
 site, the colour arms sit beside the name and are decorative (`alt=""`).
 Never stretch, recolour, rotate or shadow them. Use colour, or black where
 colour is impossible; never white or gold, which change the arms too much.
-The colour arms never sit on gold. Minimum 32px high on screen.
+The colour arms never sit on gold. Minimum 32px high on screen and 16 mm
+in print, alone or with the name; smaller, leave them out. In the lockup
+the arms are about three times the capital height.
 
 ## Rules
 
 - **Spacing:** the 4px scale in the `tailwind` skill; no arbitrary pixels.
 - **Reading width:** body text sits in `max-w-(--container-prose)` (68ch),
   which the `prose` utility already sets for Markdown.
+- **Emphasis** is bold or italic, never colour: red in running text means a
+  link.
+- **Documents and forms** follow the profile's §03: the Word/Google Docs
+  template is `assets/profil/filer/amks-vanner-dokumentmall.docx`, built by
+  `tools/dokumentmall/template.js`.
 - **Markdown** carries no classes; style it through the `prose` utility in
   `src/app.css`, not with utilities in the view.

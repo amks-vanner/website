@@ -110,6 +110,8 @@
     .masthead h1 { font-size: 38px; }
   }
   .note { font-size: 14px; color: var(--gra); }
+  .plain-list { padding-left: 20px; max-width: 68ch; }
+  .plain-list li { margin-top: 8px; }
   .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
     padding: 1px 8px; border-radius: 4px; background: #F6DEDF; color: var(--morkrod); }
 
@@ -241,9 +243,12 @@
 
   <h3 style="margin-top:48px">Med namn</h3>
   <p class="lead">Namnet skrivs <strong>AMKs Vänner</strong>: s:et är genitiv och skrivs litet.
-    Det sätts i Libre Baskerville med lite luft mellan bokstäverna, och vapnet är drygt
-    dubbelt så högt som versalerna. Använd de färdiga bilderna under <a href="#filer">Filer</a>
+    Det sätts i Libre Baskerville med lite luft mellan bokstäverna, och vapnet är ungefär
+    tre gånger så högt som versalerna. Använd de färdiga bilderna under <a href="#filer">Filer</a>
     i stället för att bygga själv.</p>
+  <p>Med undertext: liggande på vapenrock, namnet i ljust och under det
+    <em>Vänner till Arméns musikkår</em> som etikett (versaler, luft mellan bokstäverna) i
+    ljusgrått. Används som sidhuvud i Google Formulär.</p>
   <div class="grid g2">
     <figure>
       <div class="stage stage-bas"><span class="lockup lockup-row" id="lockup-liggande"><img src="../images/logo/amks-vanner-vapen.svg" alt="">AMKs Vänner</span></div>
@@ -268,8 +273,9 @@
       <h3>Frizon och minsta storlek</h3>
       <p>Håll fritt runt vapnet minst en fjärdedel av sköldens bredd. Ingen text, kant eller
         bildkant får gå in i den ytan.</p>
-      <p>Minsta storlek: <strong>16 mm</strong> hög i tryck, <strong>32 px</strong> på skärm.
-        Mindre än så flyter strängarna ihop; använd då bara vapnet utan namn.</p>
+      <p>Minsta storlek: vapnet ska vara minst <strong>16 mm</strong> högt i tryck och
+        <strong>32 px</strong> på skärm, ensamt eller med namn. Mindre än så flyter strängarna
+        ihop; behöver det bli mindre, använd det inte alls.</p>
     </div>
     <div style="text-align:center">
       <span class="clearspace"><img src="../images/logo/amks-vanner-vapen.svg" alt="Vapnet med frizon markerad"></span>
@@ -359,6 +365,10 @@
       <tr><td><span class="pair" style="background:var(--bas);color:var(--vapenrock);border:1px solid var(--linje)">Vapenrock på bas</span></td><td>15,1</td><td class="ok">All text</td></tr>
       <tr><td><span class="pair" style="background:var(--bas);color:var(--rod);border:1px solid var(--linje)">Röd på bas</span></td><td>6,5</td><td class="ok">All text</td></tr>
       <tr><td><span class="pair" style="background:var(--yta);color:var(--gra)">Grå på yta</span></td><td>6,1</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:#FFFFFF;color:var(--black);border:1px solid var(--linje)">Bläck på vitt</span></td><td>17,2</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:#FFFFFF;color:var(--vapenrock);border:1px solid var(--linje)">Vapenrock på vitt</span></td><td>15,8</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:#FFFFFF;color:var(--rod);border:1px solid var(--linje)">Röd på vitt</span></td><td>6,8</td><td class="ok">All text</td></tr>
+      <tr><td><span class="pair" style="background:#FFFFFF;color:var(--gra);border:1px solid var(--linje)">Grå på vitt</span></td><td>6,9</td><td class="ok">All text</td></tr>
       <tr><td><span class="pair" style="background:var(--rod);color:#FFFFFF">Vitt på röd</span></td><td>6,8</td><td class="ok">All text</td></tr>
       <tr><td><span class="pair" style="background:var(--vapenrock);color:var(--ljus)">Ljust på vapenrock</span></td><td>14,9</td><td class="ok">All text</td></tr>
       <tr><td><span class="pair" style="background:var(--vapenrock);color:var(--silver)">Silver på vapenrock</span></td><td>9,5</td><td class="ok">All text</td></tr>
@@ -368,6 +378,8 @@
       <tr><td><span class="pair" style="background:var(--bas);color:var(--silver);border:1px solid var(--linje)">Silver på bas</span></td><td>1,6</td><td class="no">Aldrig – silver hör till det mörka</td></tr>
     </tbody>
   </table>
+  <p class="note" style="margin-top:12px">Dokument och trycksaker har vitt papper; samma regler
+    gäller som för bas.</p>
 </section>
 
 <!-- 03 ─────────────────────────────────────────────── -->
@@ -388,7 +400,7 @@
   </div>
   <div class="specimen">
     <div class="meta"><strong>Brödtext</strong>Normal 400, fet 700 för små rubriker och betoning,
-      kursiv.</div>
+      kursiv. Betona med fetstil eller kursiv, aldrig med färg. Rött i löpande text betyder länk.</div>
     <div>
       <p style="font-size:20px;line-height:1.55">Det här är en exempeltext som visar hur brödtexten
         ser ut i ett löpande stycke, med <em>kursiv</em> och <strong>fetstil</strong> för betoning.</p>
@@ -428,8 +440,26 @@
       <strong>Uppdatera … så att den matchar</strong>. Gör så för Rubrik, Rubrik 1–3 och Normal text.</li>
     <li>Välj <strong>Format → Styckeformat → Alternativ → Spara som mina standardformat</strong>.</li>
     <li>Infoga vapnet med <strong>Infoga → Bild</strong> och den liggande PNG-bilden nedan i sidhuvudet,
-      ungefär 1,5 cm hög.</li>
+      ungefär 2,1 cm hög (vapnet blir då 16 mm).</li>
   </ol>
+  <p style="margin-top:24px">Eller börja från <a href="filer/amks-vanner-dokumentmall.docx" download>dokumentmallen</a>,
+    där allt redan är inställt:</p>
+  <ul class="plain-list">
+    <li><strong>Sidhuvud:</strong> den liggande bilden till vänster och dokumentets namn i liten
+      text, med en röd linje (1,5 pt) under.</li>
+    <li><strong>Sidfot:</strong> AMKs Vänner, e-postadressen och sidnummer i liten text, grå.</li>
+    <li><strong>Länkar</strong> är röda och understrukna.</li>
+    <li><strong>Liten text</strong> (9 pt, grå) finns inte som formatmall i Google Dokument;
+      sätt den för hand.</li>
+  </ul>
+
+  <h3 style="margin-top:48px">Ställ in Google Formulär</h3>
+  <p>Under <strong>Anpassa tema</strong> (paletten) i formuläret:</p>
+  <ul class="plain-list">
+    <li><strong>Textformat:</strong> Libre Baskerville överallt. Sidhuvud 24, Fråga 14, Text 12.</li>
+    <li><strong>Sidhuvud:</strong> <a href="filer/amks-vanner-formular-sidhuvud.png" download>sidhuvudet för Google Formulär</a>.</li>
+    <li><strong>Färg:</strong> anpassad, vapenrock <code>#1A2238</code>. Bakgrund: den ljusaste.</li>
+  </ul>
 </section>
 
 <!-- 04 ─────────────────────────────────────────────── -->
@@ -465,7 +495,8 @@
 <section id="filer">
   <div class="section-head"><span class="section-num">05</span><h2>Filer</h2></div>
   <p class="lead">SVG för webben och tryck (skarp i alla storlekar), PNG för Google Dokument,
-    Word och Canva. PNG-bilderna har genomskinlig bakgrund.</p>
+    Word och Canva. Vapnets PNG-bilder har genomskinlig bakgrund; sidhuvudet för Google
+    Formulär är mörkblått.</p>
   <ul class="downloads">
     <li><span class="links"><a href="../images/logo/amks-vanner-vapen.svg" download>Vapen, färg – SVG</a> <a href="../images/logo/amks-vanner-vapen.png" download>PNG</a></span><span>förstahandsvalet</span></li>
     <li><span class="links"><a href="../images/logo/amks-vanner-liggande.png" download>Liggande med namn – PNG</a></span><span>för ljus bakgrund</span></li>
