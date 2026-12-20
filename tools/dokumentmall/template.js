@@ -40,7 +40,7 @@ const small = (children, alignment = AlignmentType.LEFT) =>
 
 const doc = new Document({
   creator: 'AMKs Vänner',
-  title: 'AMKs Vänner – dokumentmall',
+  title: 'AMKs Vänners dokumentmall',
   styles: {
     default: { document: { run: { font: F, size: 22, color: BLACK } } },
     characterStyles: [{ id: 'Hyperlink', name: 'Hyperlink', basedOn: 'DefaultParagraphFont',
