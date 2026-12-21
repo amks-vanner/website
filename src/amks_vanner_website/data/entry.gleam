@@ -112,23 +112,24 @@ fn split(path: String, source: String) -> Result(#(String, String), Error) {
 /// writes one when an editor clears a field.
 ///
 pub fn string(entry: Entry, field: String) -> Result(String, Error) {
-  use value <- result.try(optional_string(entry, field))
-  option.to_result(value, error.ContentMissingField(entry.path, field))
+  required(entry, field, optional_string(entry, field))
 }
 
 pub fn optional_string(
   entry: Entry,
   field: String,
 ) -> Result(Option(String), Error) {
-  case tom.get_string(entry.fields, [field]) {
-    Ok(value) ->
-      case string.trim(value) {
-        "" -> Ok(None)
-        value -> Ok(Some(value))
+  use value <- result.map(
+    optional(entry, field, "text", fn(toml) {
+      case toml {
+        tom.String(value) -> Ok(value)
+        _ -> Error(Nil)
       }
-    Error(tom.NotFound(_)) -> Ok(None)
-    Error(tom.WrongType(..)) ->
-      Error(error.ContentInvalidField(entry.path, field, "text"))
+    }),
+  )
+  case option.map(value, string.trim) {
+    Some("") -> None
+    trimmed -> trimmed
   }
 }
 
@@ -161,12 +162,12 @@ pub fn optional_url(
 /// An optional whole number.
 ///
 pub fn optional_int(entry: Entry, field: String) -> Result(Option(Int), Error) {
-  case tom.get(entry.fields, [field]) {
-    Error(tom.NotFound(_)) -> Ok(None)
-    Ok(tom.Int(value)) -> Ok(Some(value))
-    Ok(_) | Error(_) ->
-      Error(error.ContentInvalidField(entry.path, field, "a whole number"))
-  }
+  optional(entry, field, "a whole number", fn(toml) {
+    case toml {
+      tom.Int(value) -> Ok(value)
+      _ -> Error(Nil)
+    }
+  })
 }
 
 /// A date with an optional time: a TOML date-time, or a bare date when the
@@ -176,51 +177,42 @@ pub fn date_with_optional_time(
   entry: Entry,
   field: String,
 ) -> Result(#(Date, Option(TimeOfDay)), Error) {
-  case tom.get(entry.fields, [field]) {
-    Ok(tom.DateTime(date:, time:, ..)) -> Ok(#(date, Some(time)))
-    Ok(tom.Date(date)) -> Ok(#(date, None))
-    Ok(_) ->
-      Error(error.ContentInvalidField(
-        entry.path,
-        field,
-        "a date, with or without a time",
-      ))
-    Error(_) -> Error(error.ContentMissingField(entry.path, field))
-  }
+  required(
+    entry,
+    field,
+    optional(entry, field, "a date, with or without a time", fn(toml) {
+      case toml {
+        tom.DateTime(date:, time:, ..) -> Ok(#(date, Some(time)))
+        tom.Date(date) -> Ok(#(date, None))
+        _ -> Error(Nil)
+      }
+    }),
+  )
 }
 
 /// A list of tables, such as `[[events]]`, each read as its own entry. The
 /// entries' paths name their position, so errors point at the right item.
 ///
 pub fn tables(entry: Entry, field: String) -> Result(List(Entry), Error) {
-  case tom.get(entry.fields, [field]) {
-    Error(tom.NotFound(_)) | Ok(tom.Array([])) -> Ok([])
-    Ok(tom.ArrayOfTables(tables)) -> Ok(numbered(entry, field, tables))
-    // The same list written inline: `field = [{ … }, { … }]`.
-    Ok(tom.Array(values)) ->
-      list.try_map(values, fn(value) {
-        case value {
-          tom.InlineTable(fields) | tom.Table(fields) -> Ok(fields)
-          _ -> Error(Nil)
-        }
-      })
-      |> result.map(numbered(entry, field, _))
-      |> result.replace_error(error.ContentInvalidField(
-        entry.path,
-        field,
-        "a list of items",
-      ))
-    Ok(_) | Error(_) ->
-      Error(error.ContentInvalidField(entry.path, field, "a list of items"))
-  }
-}
-
-fn numbered(
-  entry: Entry,
-  field: String,
-  tables: List(Dict(String, Toml)),
-) -> List(Entry) {
-  list.index_map(tables, fn(fields, index) {
+  use tables <- result.map(
+    optional(entry, field, "a list of items", fn(toml) {
+      case toml {
+        tom.ArrayOfTables(tables) -> Ok(tables)
+        // The same list written inline: `field = [{ … }, { … }]`.
+        tom.Array(values) ->
+          list.try_map(values, fn(value) {
+            case value {
+              tom.InlineTable(fields) | tom.Table(fields) -> Ok(fields)
+              _ -> Error(Nil)
+            }
+          })
+        _ -> Error(Nil)
+      }
+    }),
+  )
+  tables
+  |> option.unwrap([])
+  |> list.index_map(fn(fields, index) {
     let path =
       entry.path <> " (" <> field <> " #" <> int.to_string(index + 1) <> ")"
     Entry(path:, fields:, body: "")
@@ -240,6 +232,35 @@ pub fn optional_image(entry: Entry) -> Result(Option(Image), Error) {
       Ok(Some(Image(src:, alt:)))
     }
   }
+}
+
+/// A field that may be left out. `decode` reads its value, failing when the
+/// value is of the wrong type; `expected` names the right type in the error.
+///
+fn optional(
+  entry: Entry,
+  field: String,
+  expected: String,
+  decode: fn(Toml) -> Result(a, Nil),
+) -> Result(Option(a), Error) {
+  let invalid = error.ContentInvalidField(entry.path, field, expected)
+  case tom.get(entry.fields, [field]) {
+    Error(tom.NotFound(_)) -> Ok(None)
+    Error(tom.WrongType(..)) -> Error(invalid)
+    Ok(value) ->
+      decode(value)
+      |> result.map(Some)
+      |> result.replace_error(invalid)
+  }
+}
+
+fn required(
+  entry: Entry,
+  field: String,
+  value: Result(Option(a), Error),
+) -> Result(a, Error) {
+  use value <- result.try(value)
+  option.to_result(value, error.ContentMissingField(entry.path, field))
 }
 
 // CONVERSIONS -----------------------------------------------------------------
