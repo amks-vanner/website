@@ -31,16 +31,13 @@
       </a>
     </p>
     <script>
-      // Show the link only while nobody is signed in. Sveltia keeps the
-      // signed-in user under this localStorage key; the observer catches
-      // signing in and out, which re-render the page without reloading it.
+      // Show the link only on Sveltia's sign-in screen: its start screen is
+      // the only .container.app-frame, and it has buttons only for signing in. Going by the screen, not by a stored
+      // sign-in, keeps the link right whatever the browser remembers. The
+      // observer catches each re-render.
       const help = document.getElementById("editor-help");
       const update = () => {
-        let signedIn = false;
-        try {
-          signedIn = localStorage.getItem("sveltia-cms.user") !== null;
-        } catch {}
-        help.hidden = signedIn;
+        help.hidden = !document.querySelector(".container.app-frame .buttons button");
       };
       update();
       new MutationObserver(update).observe(document.body, {
