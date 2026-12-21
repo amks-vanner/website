@@ -6,13 +6,9 @@ import amks_vanner_website/error.{type Error}
 import amks_vanner_website/meta/sitemap
 import amks_vanner_website/route.{type Route}
 import amks_vanner_website/site.{type Site}
-import amks_vanner_website/view/amk
-import amks_vanner_website/view/association
 import amks_vanner_website/view/concert as concert_view
 import amks_vanner_website/view/document.{type Frame, Frame, MenuItem}
-import amks_vanner_website/view/history
-import amks_vanner_website/view/home
-import amks_vanner_website/view/join
+import amks_vanner_website/view/page as page_view
 import filepath
 import gleam/list
 import gleam/result
@@ -121,8 +117,8 @@ fn render(
   [
     page(
       route.Home,
-      home.meta(pages.home),
-      home.view(site, pages.home, content.concerts, content.ensembles),
+      page_view.home_meta(pages.home),
+      page_view.home_view(site, pages.home, content.concerts, content.ensembles),
     ),
     menu_page(
       route.Concerts,
@@ -137,19 +133,19 @@ fn render(
     menu_page(
       route.Amk,
       pages.amk.page,
-      amk.view(site, pages.amk, pages.history, content.ensembles),
+      page_view.amk_view(site, pages.amk, pages.history, content.ensembles),
     ),
     menu_page(
       route.History,
       pages.history.page,
-      history.view(site, pages.history),
+      page_view.history_view(site, pages.history),
     ),
     menu_page(
       route.Association,
       pages.association.page,
-      association.view(site, pages.association, content.settings),
+      page_view.association_view(site, pages.association, content.settings),
     ),
-    menu_page(route.Join, pages.join.page, join.view(pages.join)),
+    menu_page(route.Join, pages.join.page, page_view.join_view(pages.join)),
     ..list.map(content.concerts, fn(concert) {
       page(
         route.Concert(concert.slug),
