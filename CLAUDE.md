@@ -107,8 +107,20 @@ edit `gleam.toml` or `manifest.toml` by hand to do something a command does.
 - `.claude/agents/gleam-reviewer.md`: run it before committing Gleam work.
   If the session didn't start in this folder, the agent type isn't
   registered: run a general-purpose agent and tell it to follow that file.
+- `.claude/agents/design-reviewer.md` reviews design changes against the
+  graphical profile (`assets/profil/index.html`). It reports violations with
+  fixes, and proposals for the profile where it doesn't cover a case. Fix the
+  violations. Show the proposals to the user, and change the profile, the
+  `@theme` and the brand skill together only once the user agrees, with a
+  decision record.
 - `.claude/hooks/gleam-format.sh` runs `gleam format` before each `git commit`
   and stops the commit if the code doesn't parse.
+- `.claude/hooks/review-nudge.sh` runs when Claude finishes a turn. If Gleam
+  files or design files (views, `src/app.css`, logos, fonts, the profile)
+  changed during the turn, by any means, Bash included, it tells Claude to run
+  the matching reviewer before it ends the turn. It doesn't block: the
+  transcript shows one "Stop hook says" line. It compares the files with a
+  snapshot taken when the user's message arrives.
 - `.mcp.json` provides the `gleam_packages` server for Hex package docs.
 - Skills in `.claude/skills/`: `brand`, `tailwind`, `decision-record`.
 
