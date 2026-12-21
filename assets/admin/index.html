@@ -32,9 +32,10 @@
     </p>
     <script>
       // Show the link only on Sveltia's sign-in screen: its start screen is
-      // the only .container.app-frame, and it has buttons only for signing in. Going by the screen, not by a stored
-      // sign-in, keeps the link right whatever the browser remembers. The
-      // observer catches each re-render.
+      // the only .container.app-frame, and it has buttons only for signing
+      // in. Going by the screen, not by a stored sign-in, keeps the link
+      // right whatever the browser remembers. The observer catches each
+      // re-render.
       const help = document.getElementById("editor-help");
       const update = () => {
         help.hidden = !document.querySelector(".container.app-frame .buttons button");
