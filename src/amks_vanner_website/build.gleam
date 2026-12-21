@@ -1,11 +1,11 @@
 // IMPORTS ---------------------------------------------------------------------
 
 import amks_vanner_website/data/content.{type Content}
+import amks_vanner_website/data/page.{type Page}
 import amks_vanner_website/error.{type Error}
 import amks_vanner_website/meta/sitemap
 import amks_vanner_website/route.{type Route}
 import amks_vanner_website/site.{type Site}
-import amks_vanner_website/tailwind
 import amks_vanner_website/view/amk
 import amks_vanner_website/view/association
 import amks_vanner_website/view/concert as concert_view
@@ -18,6 +18,7 @@ import gleam/list
 import gleam/result
 import lustre/element.{type Element}
 import simplifile
+import tailwind
 
 // MAIN ------------------------------------------------------------------------
 
@@ -57,7 +58,15 @@ pub fn run(site: Site, content: Content, out: String) -> Result(Nil, Error) {
     sitemap.robots(site),
   ))
 
-  tailwind.run(input: "src/app.css", output: filepath.join(out, "css/site.css"))
+  // glailglind downloads the Tailwind version pinned in `gleam.toml` under
+  // `[tools.tailwind]` on first use.
+  tailwind.install_and_run([
+    "--input=src/app.css",
+    "--output=" <> filepath.join(out, "css/site.css"),
+    "--minify",
+  ])
+  |> result.replace(Nil)
+  |> result.map_error(error.StylesCouldNotBeBuilt)
 }
 
 /// Remove the previous build, so a page whose content was deleted is not
@@ -105,6 +114,9 @@ fn render(
   let page = fn(route, meta, body) {
     #(route, document.view(site, frame, meta, body))
   }
+  let menu_page = fn(route, page: Page, body) {
+    #(route, document.view(site, frame, document.page_meta(page, route), body))
+  }
 
   [
     page(
@@ -112,13 +124,9 @@ fn render(
       home.meta(pages.home),
       home.view(site, pages.home, content.concerts, content.ensembles),
     ),
-    page(
+    menu_page(
       route.Concerts,
-      document.meta(
-        pages.concerts.title,
-        pages.concerts.summary,
-        route.Concerts,
-      ),
+      pages.concerts,
       concert_view.list_view(
         site,
         pages.concerts,
@@ -126,34 +134,22 @@ fn render(
         content.ensembles,
       ),
     ),
-    page(
+    menu_page(
       route.Amk,
-      document.meta(pages.amk.page.title, pages.amk.page.summary, route.Amk),
+      pages.amk.page,
       amk.view(site, pages.amk, pages.history, content.ensembles),
     ),
-    page(
+    menu_page(
       route.History,
-      document.meta(
-        pages.history.page.title,
-        pages.history.page.summary,
-        route.History,
-      ),
+      pages.history.page,
       history.view(site, pages.history),
     ),
-    page(
+    menu_page(
       route.Association,
-      document.meta(
-        pages.association.page.title,
-        pages.association.page.summary,
-        route.Association,
-      ),
+      pages.association.page,
       association.view(site, pages.association, content.settings),
     ),
-    page(
-      route.Join,
-      document.meta(pages.join.page.title, pages.join.page.summary, route.Join),
-      join.view(pages.join),
-    ),
+    menu_page(route.Join, pages.join.page, join.view(pages.join)),
     ..list.map(content.concerts, fn(concert) {
       page(
         route.Concert(concert.slug),

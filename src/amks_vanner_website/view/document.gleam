@@ -1,6 +1,7 @@
 // IMPORTS ---------------------------------------------------------------------
 
 import amks_vanner_website/data/entry.{type Image}
+import amks_vanner_website/data/page.{type Page}
 import amks_vanner_website/data/settings.{type Settings}
 import amks_vanner_website/route.{type Route}
 import amks_vanner_website/site.{type Site}
@@ -115,6 +116,12 @@ pub fn full_title(meta: Meta) -> String {
 ///
 pub fn meta(title: String, summary: Option(String), route: Route) -> Meta {
   Meta(title:, description: option.unwrap(summary, ""), route:)
+}
+
+/// The metadata of a page in the menu.
+///
+pub fn page_meta(page: Page, route: Route) -> Meta {
+  meta(page.title, page.summary, route)
 }
 
 /// A picture uploaded through the CMS. Its path is from the site root, as the
