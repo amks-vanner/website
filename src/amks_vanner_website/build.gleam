@@ -1,7 +1,6 @@
 // IMPORTS ---------------------------------------------------------------------
 
 import amks_vanner_website/data/content.{type Content}
-import amks_vanner_website/data/page.{type Page}
 import amks_vanner_website/error.{type Error}
 import amks_vanner_website/meta/sitemap
 import amks_vanner_website/route.{type Route}
@@ -110,14 +109,14 @@ fn render(
   let page = fn(route, meta, body) {
     #(route, document.view(site, frame, meta, body))
   }
-  let menu_page = fn(route, page: Page, body) {
+  let menu_page = fn(route, page, body) {
     #(route, document.view(site, frame, document.page_meta(page, route), body))
   }
 
   [
     page(
       route.Home,
-      page_view.home_meta(pages.home),
+      document.meta(pages.home.title, pages.home.summary, route.Home),
       page_view.home_view(site, pages.home, content.concerts, content.ensembles),
     ),
     menu_page(

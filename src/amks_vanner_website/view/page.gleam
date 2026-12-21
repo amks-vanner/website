@@ -9,7 +9,7 @@ import amks_vanner_website/data/settings.{type Settings}
 import amks_vanner_website/route
 import amks_vanner_website/site.{type Site}
 import amks_vanner_website/view/concert as concert_view
-import amks_vanner_website/view/document.{type Meta}
+import amks_vanner_website/view/document
 import gleam/list
 import gleam/option.{None, Some}
 import gleam/string
@@ -56,10 +56,6 @@ pub fn home_view(
       document.button(route.href(site, route.Join), home.join.button),
     ]),
   ]
-}
-
-pub fn home_meta(home: Home) -> Meta {
-  document.meta(home.title, home.summary, route.Home)
 }
 
 // AMK -------------------------------------------------------------------------
