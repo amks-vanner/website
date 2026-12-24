@@ -8,6 +8,9 @@ AMKs Vänner är en förening för alla som vill stödja Arméns musikkår och s
 tycker om att lyssna på den. Föreningen samlar publiken kring musikkårens
 konserter.
 
+AMKs Vänner är en fristående förening, oberoende av Försvarsmakten och
+Arméns musikkår.
+
 Föreningen bildades den 27 december 2026. Medlemmarna
 påverkar tillsammans vad föreningen ska göra, så som medlem är du med och
 formar föreningen från början.

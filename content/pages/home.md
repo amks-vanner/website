@@ -7,6 +7,7 @@ join_button = "Bli medlem"
 +++
 
 AMKs Vänner är en förening för dig som tycker om Arméns musikkår. Vi vill
-stödja musikkåren och samla publiken kring dess konserter.
+stödja musikkåren och samla publiken kring dess konserter. Föreningen är
+fristående, oberoende av Försvarsmakten och Arméns musikkår.
 
 Föreningen är ny, och som medlem är du med och påverkar vad den ska göra.

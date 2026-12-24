@@ -3,4 +3,4 @@ title = "Blåskvintett"
 order = 8
 +++
 
-Blåskvintett med musiker ur Arméns musikkår.
+Flöjt, oboe, klarinett, valthorn och fagott: den klassiska blåskvintetten, med musiker ur Arméns musikkår.

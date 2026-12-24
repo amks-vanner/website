@@ -3,4 +3,4 @@ title = "Mässingssextett"
 order = 7
 +++
 
-Mässingssextett med musiker ur Arméns musikkår.
+Sex mässingsblåsare ur musikkåren, med trumpeter, valthorn, trombon och tuba.

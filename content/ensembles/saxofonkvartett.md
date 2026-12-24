@@ -3,4 +3,4 @@ title = "Saxofonkvartett"
 order = 10
 +++
 
-Saxofonkvartett med musiker ur Arméns musikkår.
+Sopran-, alt-, tenor- och barytonsaxofon, med musiker ur Arméns musikkår.

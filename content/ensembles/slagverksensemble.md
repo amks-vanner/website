@@ -3,4 +3,4 @@ title = "Slagverksensemble"
 order = 12
 +++
 
-Slagverksensemble med musiker ur Arméns musikkår.
+Musikkårens slagverkare som egen ensemble, med trummor, pukor, mallets och annat slagverk.

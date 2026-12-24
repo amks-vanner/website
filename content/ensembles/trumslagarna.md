@@ -3,4 +3,4 @@ title = "Trumslagarna"
 order = 2
 +++
 
-Trumslagarna i Arméns musikkår, med regementstrumslagaren David Lindberg.
+Musikkårens trumslagare, som hörs i parader och vid högvakten. Regementstrumslagare är David Lindberg.

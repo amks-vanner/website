@@ -3,4 +3,4 @@ title = "Klarinettkvartett"
 order = 11
 +++
 
-Klarinettkvartett med musiker ur Arméns musikkår.
+Fyra klarinettister ur musikkåren, som bland annat ger lunchkonserter.

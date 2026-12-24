@@ -3,4 +3,4 @@ title = "Folkmusikensemble"
 order = 4
 +++
 
-Ensemble för svensk folkmusik och dansmusik, med musiker ur Arméns musikkår.
+Musiker ur Arméns musikkår som spelar svensk folkmusik och gammal dansmusik.

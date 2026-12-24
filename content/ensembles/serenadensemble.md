@@ -3,4 +3,4 @@ title = "Serenadensemble"
 order = 5
 +++
 
-Serenadensemble med musiker ur Arméns musikkår.
+Blåsare ur musikkåren som spelar serenader och annan kammarmusik för blåsinstrument, i en tradition från 1700-talets harmonimusik.

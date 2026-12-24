@@ -3,4 +3,4 @@ title = "Storband"
 order = 3
 +++
 
-Storband med musiker ur Arméns musikkår.
+Musikkårens storband, med saxofoner, trumpeter, tromboner och komp. Spelar jazz och swing och har bland annat letts av Calle Rasmusson.

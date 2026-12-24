@@ -3,4 +3,4 @@ title = "Brasskvintett"
 order = 9
 +++
 
-Brasskvintett med musiker ur Arméns musikkår.
+Två trumpeter, valthorn, trombon och tuba, med musiker ur Arméns musikkår.

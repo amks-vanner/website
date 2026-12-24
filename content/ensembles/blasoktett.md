@@ -3,4 +3,4 @@ title = "Blåsoktett"
 order = 6
 +++
 
-Blåsoktett med musiker ur Arméns musikkår.
+Två oboer, två klarinetter, två valthorn och två fagotter: den klassiska sättningen för harmonimusik, som bland andra Mozart skrev för.
