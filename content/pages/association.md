@@ -1,8 +1,16 @@
 +++
 title = "AMKs Vänner"
 menu_title = "Föreningen"
-summary = "AMKs Vänner är en förening för vänner till Arméns musikkår."
+summary = "AMKs Vänner är en förening för alla som vill stödja Arméns musikkår och tycker om att lyssna på den."
 +++
 
-Exempeltext: föreningens syfte, vad den gör och när den bildades. Skrivs i
-CMS:et under Sidor → Föreningen.
+AMKs Vänner är en förening för alla som vill stödja Arméns musikkår och som
+tycker om att lyssna på den. Föreningen samlar publiken kring musikkårens
+konserter.
+
+Föreningen bildas vid ett första möte den 27 december 2026. Medlemmarna
+påverkar tillsammans vad föreningen ska göra, så som medlem är du med och
+formar föreningen från början.
+
+Föreningen leds av en styrelse som väljs av medlemmarna. Medlemskapet är
+kostnadsfritt.
