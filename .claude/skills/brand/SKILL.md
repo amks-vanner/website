@@ -64,6 +64,13 @@ their weight from size. Size utilities carry their line-height; don't add
 
 ## Logo
 
+**The association is the sender.** AMKs Vänner is independent of
+Försvarsmakten and Arméns musikkår, and nothing may look as if it comes from
+the band. Wherever the arms appear, the name **AMKs Vänner** appears too:
+a lockup, or the name clearly in the same area (heading, header). The arms
+alone only where the name is beside them anyway, like the favicon next to
+the page title. The association calls itself AMKs Vänner, never just AMK.
+
 Files in `assets/images/logo/`: `amks-vanner-vapen.svg` (colour) and
 a black `-svart` variant (black shield, white lyre), PNGs, and lockups with the name. On the
 site, the colour arms sit beside the name and are decorative (`alt=""`).

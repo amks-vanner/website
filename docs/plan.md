@@ -12,7 +12,7 @@ A public website for AMKs Vänner, in Swedish, with five sections in the menu
 |---|---|---|
 | Start | `/` | `content/pages/home.md`, the next three concerts, an invitation to join |
 | Konserter | `/konserter/` | upcoming and every past concert, a page each: `content/concerts/` |
-| Om AMK | `/om-amk/` | the band, then a section per ensemble: `content/ensembles/` |
+| Om AMK | `/om-amk/` | the band, then its ensembles in one list: `content/ensembles/` |
 | Historia | `/om-amk/historia/` | an introduction and a timeline |
 | Föreningen | `/foreningen/` | the association, statutes, the shared email address |
 | Bli medlem | `/bli-medlem/` | text and the embedded Google Form |
@@ -23,7 +23,10 @@ rebuilds every night so concerts move to the past by themselves.
 The graphical profile, at `/profil/` (`assets/profil/index.html`), is the
 association's: the arms, the uniform's dark blue and red, and Libre
 Baskerville, for the site, Google Docs and print
-([0005](decisions/0005-graphical-profile.md)). Documents start from its
+([0005](decisions/0005-graphical-profile.md)). The association is always
+the visible sender: the name AMKs Vänner goes with the arms, and the site
+says it is independent of Försvarsmakten and the band
+([0008](decisions/0008-association-is-the-sender.md)). Documents start from its
 template, and the membership form follows it too
 ([0007](decisions/0007-documents-and-forms.md)). Logo files are in
 `assets/images/logo/`.
