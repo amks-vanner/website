@@ -204,12 +204,13 @@ fn head(site: Site, meta: Meta) -> Element(a) {
     property("og:url", route.url(site, meta.route)),
     property("og:type", "website"),
     property("og:locale", "sv_SE"),
-    // The lockup with the name, not the arms alone: a shared link must show
-    // that AMKs Vänner sends it (graphical profile §01, decision 0008).
+    // A shared link must show that AMKs Vänner is the sender, so the preview
+    // carries the name with the arms (graphical profile §01, decision 0008).
+    // The size is the image's own; change both together.
     property("og:image", route.asset_url(site, "/images/delningsbild.png")),
     property("og:image:width", "1200"),
     property("og:image:height", "630"),
-    property("og:image:alt", "AMKs Vänner"),
+    property("og:image:alt", "AMKs Vänners vapen med föreningens namn"),
     icons_and_styles(site),
     analytics(site.analytics_token),
   ])
