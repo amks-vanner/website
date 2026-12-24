@@ -204,10 +204,12 @@ fn head(site: Site, meta: Meta) -> Element(a) {
     property("og:url", route.url(site, meta.route)),
     property("og:type", "website"),
     property("og:locale", "sv_SE"),
-    property(
-      "og:image",
-      route.asset_url(site, "/images/logo/amks-vanner-vapen.png"),
-    ),
+    // The lockup with the name, not the arms alone: a shared link must show
+    // that AMKs Vänner sends it (graphical profile §01, decision 0008).
+    property("og:image", route.asset_url(site, "/images/delningsbild.png")),
+    property("og:image:width", "1200"),
+    property("og:image:height", "630"),
+    property("og:image:alt", "AMKs Vänner"),
     icons_and_styles(site),
     analytics(site.analytics_token),
   ])
