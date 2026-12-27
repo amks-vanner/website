@@ -62,7 +62,7 @@ pub type Event {
   )
 }
 
-/// The page about AMKs Vänner.
+/// The page about AMK:s vänner.
 ///
 pub type Association {
   Association(

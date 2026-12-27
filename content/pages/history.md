@@ -1,5 +1,5 @@
 +++
-title = "AMKs historia"
+title = "AMK:s historia"
 menu_title = "Historia"
 summary = "Från Arméns musikpluton i Strängnäs 1982 till Arméns musikkår i dag."
 

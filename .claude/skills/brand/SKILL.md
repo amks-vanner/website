@@ -1,16 +1,18 @@
 ---
 name: brand
-description: This skill should be used when choosing colours, type, or spacing for the AMKs Vänner website, writing or reviewing markup in src/amks_vanner_website/view/ or src/app.css, placing the logo, or when the user mentions the look, the theme, the brand, the logo, or the graphical profile.
+description: This skill should be used when choosing colours, type, or spacing for the AMK:s vänner website, writing or reviewing markup in src/amks_vanner_website/view/ or src/app.css, placing the logo, or when the user mentions the look, the theme, the brand, the logo, or the graphical profile.
 ---
 
-# AMKs Vänner look
+# AMK:s vänner look
 
 **Source of truth: `assets/profil/index.html`** (published at `/profil/`):
 the arms, colours with contrast, type scale, Google Docs settings, and logo
 files. Change that page first; `@theme` in `src/app.css` mirrors it. Why it
 looks this way: `docs/decisions/0005-graphical-profile.md`.
 
-The name is **AMKs Vänner**: lowercase genitive s. Never "AMKS".
+The name is **AMK:s vänner**: a colon before the genitive s, as Swedish
+writes abbreviations (FN:s, SVT:s), and a lowercase v. Never "AMKs Vänner"
+or "AMKS".
 
 ## Colour tokens
 
@@ -64,12 +66,12 @@ their weight from size. Size utilities carry their line-height; don't add
 
 ## Logo
 
-**The association is the sender.** AMKs Vänner is independent of
+**The association is the sender.** AMK:s vänner is independent of
 Försvarsmakten and Arméns musikkår, and nothing may look as if it comes from
-the band. Wherever the arms appear, the name **AMKs Vänner** appears too:
+the band. Wherever the arms appear, the name **AMK:s vänner** appears too:
 a lockup, or the name clearly in the same area (heading, header). The arms
 alone only where the name is beside them anyway, like the favicon next to
-the page title. The association calls itself AMKs Vänner, never just AMK.
+the page title. The association calls itself AMK:s vänner, never just AMK.
 
 Files in `assets/images/logo/`: `amks-vanner-vapen.svg` (colour) and
 a black `-svart` variant (black shield, white lyre), PNGs, and lockups with the name. On the

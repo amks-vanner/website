@@ -1,11 +1,11 @@
 # Plan
 
-What the AMKs Vänner website is and should be. Edited in place; the reasons
+What the AMK:s vänner website is and should be. Edited in place; the reasons
 behind each choice are in `docs/decisions/`.
 
 ## The site
 
-A public website for AMKs Vänner, in Swedish, with five sections in the menu
+A public website for AMK:s vänner, in Swedish, with five sections in the menu
 ([0006](decisions/0006-site-structure.md)). All text is edited in the CMS.
 
 | Section | Address | Content |
@@ -20,11 +20,14 @@ A public website for AMKs Vänner, in Swedish, with five sections in the menu
 Contact details and social links are in `content/settings.toml`. The site
 rebuilds every night so concerts move to the past by themselves.
 
+The name is written AMK:s vänner
+([0009](decisions/0009-name-written-amk-s-vanner.md)).
+
 The graphical profile, at `/profil/` (`assets/profil/index.html`), is the
 association's: the arms, the uniform's dark blue and red, and Libre
 Baskerville, for the site, Google Docs and print
 ([0005](decisions/0005-graphical-profile.md)). The association is always
-the visible sender: the name AMKs Vänner goes with the arms, and the site
+the visible sender: the name AMK:s vänner goes with the arms, and the site
 says it is independent of Försvarsmakten and the band
 ([0008](decisions/0008-association-is-the-sender.md)). Documents start from its
 template, and the membership form follows it too

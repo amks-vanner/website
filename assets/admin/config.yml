@@ -27,7 +27,7 @@ slug:
   encoding: ascii
   clean_accents: true
 
-app_title: AMKs Vänner
+app_title: AMK:s vänner
 
 # The arms on the sign-in page and in the header, in colour (graphical profile §01).
 logo:
@@ -214,7 +214,7 @@ collections:
     label: Konserter
     label_singular: Konsert
     description: >-
-      AMKs konserter. Kommande visas på startsidan och under Konserter;
+      AMK:s konserter. Kommande visas på startsidan och under Konserter;
       passerade flyttas automatiskt till Tidigare konserter natten efter.
     folder: content/concerts
     preview_path: /konserter/{{slug}}/
@@ -260,7 +260,7 @@ collections:
     label: Ensembler
     label_singular: Ensemble
     description: >-
-      AMKs ensembler. Listas på sidan Om AMK, och konserter kan ange vilken
+      AMK:s ensembler. Listas på sidan Om AMK, och konserter kan ange vilken
       ensemble som spelar.
     folder: content/ensembles
     preview_path: /om-amk/

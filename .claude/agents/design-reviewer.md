@@ -1,6 +1,6 @@
 ---
 name: design-reviewer
-description: Reviews design changes (views, CSS, the arms, fonts, the graphical profile) against the AMKs Vänner graphical profile, suggests fixes, and proposes additions to the profile where it does not cover a case. Use after any change to how the site looks, and whenever the review-nudge hook asks for it.
+description: Reviews design changes (views, CSS, the arms, fonts, the graphical profile) against the AMK:s vänner graphical profile, suggests fixes, and proposes additions to the profile where it does not cover a case. Use after any change to how the site looks, and whenever the review-nudge hook asks for it.
 tools: Read, Grep, Glob, Bash, Skill, mcp__plugin_playwright_playwright__browser_navigate, mcp__plugin_playwright_playwright__browser_resize, mcp__plugin_playwright_playwright__browser_take_screenshot, mcp__plugin_playwright_playwright__browser_snapshot, mcp__plugin_playwright_playwright__browser_evaluate, mcp__plugin_playwright_playwright__browser_press_key, mcp__plugin_playwright_playwright__browser_hover, mcp__plugin_playwright_playwright__browser_close
 ---
 
@@ -87,8 +87,8 @@ list:
 - **The arms.** Colour or black only, never white, gold, recoloured,
   stretched, rotated or shadowed, and never on gold. At least 32px high.
   Decorative beside the name (`alt=""`). The URL comes from the path helper.
-- **The name.** It is written "AMKs Vänner", with a lowercase s, in any visible
-  text the change adds.
+- **The name.** It is written "AMK:s vänner", with a colon before the s and a
+  lowercase v, in any visible text the change adds.
 - **Spacing and layout.** The 4px scale, `mb`/`gap` over `mt`, `size-*` for
   squares, mobile-first breakpoints, no `transition-all`. Reading text stays
   within `max-w-(--container-prose)`. Markdown is styled through `prose`, not

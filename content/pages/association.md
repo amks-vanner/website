@@ -1,14 +1,14 @@
 +++
-title = "AMKs Vänner"
+title = "AMK:s vänner"
 menu_title = "Föreningen"
-summary = "AMKs Vänner är en förening för alla som vill stödja Arméns musikkår och tycker om att lyssna på den."
+summary = "AMK:s vänner är en förening för alla som vill stödja Arméns musikkår och tycker om att lyssna på den."
 +++
 
-AMKs Vänner är en förening för alla som vill stödja Arméns musikkår och som
+AMK:s vänner är en förening för alla som vill stödja Arméns musikkår och som
 tycker om att lyssna på den. Föreningen samlar publiken kring musikkårens
 konserter.
 
-AMKs Vänner är en fristående förening, oberoende av Försvarsmakten och
+AMK:s vänner är en fristående förening, oberoende av Försvarsmakten och
 Arméns musikkår.
 
 Föreningen bildades den 27 december 2026. Medlemmarna

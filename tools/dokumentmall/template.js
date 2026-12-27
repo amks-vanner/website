@@ -39,8 +39,8 @@ const small = (children, alignment = AlignmentType.LEFT) =>
     children: children.map(c => typeof c === 'string' ? new TextRun({ text: c, font: F, size: 18, color: GRA }) : c) });
 
 const doc = new Document({
-  creator: 'AMKs Vänner',
-  title: 'AMKs Vänner – dokumentmall',
+  creator: 'AMK:s vänner',
+  title: 'AMK:s vänner – dokumentmall',
   styles: {
     default: { document: { run: { font: F, size: 22, color: BLACK } } },
     characterStyles: [{ id: 'Hyperlink', name: 'Hyperlink', basedOn: 'DefaultParagraphFont',
@@ -71,7 +71,7 @@ const doc = new Document({
       twoColumns(
         [new Paragraph({ spacing: { after: 0 }, children: [
           new ImageRun({ type: 'png', data: lockup, transformation: { width: Math.round(LOCKUP_HEIGHT * 1197 / 331), height: LOCKUP_HEIGHT },
-            altText: { title: 'AMKs Vänner', description: 'AMKs Vänner', name: 'AMKs Vänner' } }),
+            altText: { title: 'AMK:s vänner', description: 'AMK:s vänner', name: 'AMK:s vänner' } }),
         ] })],
         [small(['Dokumentets namn'], AlignmentType.RIGHT)],
         { style: BorderStyle.SINGLE, size: 12, color: ROD },
@@ -81,7 +81,7 @@ const doc = new Document({
     ] }) },
     footers: { default: new Footer({ children: [
       twoColumns(
-        [small(['AMKs Vänner']), small(['amksvanner@gmail.com'])],
+        [small(['AMK:s vänner']), small(['amksvanner@gmail.com'])],
         [small([new TextRun({ children: ['Sida ', PageNumber.CURRENT], font: F, size: 18, color: GRA })], AlignmentType.RIGHT)],
       ),
     ] }) },
@@ -89,7 +89,7 @@ const doc = new Document({
       p('Dokumentets rubrik', { style: 'Title' }),
       p('Datum', { style: 'Liten', spacing: { after: 0 } }),
       p('Författare', { style: 'Liten' }),
-      p('Inledning. Skriv en eller två meningar om vad dokumentet handlar om. Mallens formatmallar följer AMKs Vänners grafiska profil: Libre Baskerville, mörkblå rubriker, fet Rubrik 3 och brödtext i bläck.'),
+      p('Inledning. Skriv en eller två meningar om vad dokumentet handlar om. Mallens formatmallar följer AMK:s vänners grafiska profil: Libre Baskerville, mörkblå rubriker, fet Rubrik 3 och brödtext i bläck.'),
       p('Rubrik 1', { style: 'Heading1' }),
       p('Brödtext i Normal text: 11 pt med radavstånd 1,4. Använd formatmallarna Rubrik, Rubrik 1–3 och Normal text i stället för att formatera texten för hand, så blir alla dokument enhetliga.'),
       p('Rubrik 2', { style: 'Heading2' }),
