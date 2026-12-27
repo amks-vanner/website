@@ -22,10 +22,10 @@ const p = (text, opts = {}) => new Paragraph({ ...opts, children: [new TextRun(t
 // A4 is 11906 wide, less the 1300 margins.
 const WIDTH = 11906 - 2 * 1300;
 const NONE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
-const twoColumns = (left, right, bottom = NONE, verticalAlign = VerticalAlign.BOTTOM) => {
+const twoColumns = (left, right, bottom = NONE, verticalAlign = VerticalAlign.BOTTOM, padding = 120) => {
   const cell = (children, width) => new TableCell({
     children, width: { size: width, type: WidthType.DXA }, verticalAlign,
-    margins: { top: 0, bottom: 120, left: 0, right: 0 },
+    margins: { top: 0, bottom: padding, left: 0, right: 0 },
     borders: { top: NONE, left: NONE, right: NONE, bottom },
   });
   return new Table({
@@ -77,6 +77,10 @@ const doc = new Document({
         [small(['Dokumentets namn'], AlignmentType.RIGHT)],
         { style: BorderStyle.SINGLE, size: 12, color: ROD },
         VerticalAlign.CENTER,
+        // The lockup PNG has no margin of its own, so the cell keeps the
+        // red line out of the arms' clear space: a quarter of the shield's
+        // 14 mm width, 3.5 mm. 240 twips is 4.2 mm.
+        240,
       ),
       new Paragraph({ spacing: { after: 0 }, children: [] }),
     ] }) },

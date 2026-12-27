@@ -1,7 +1,7 @@
 +++
 title = "Välkommen till AMK:s vänner"
 summary = "En förening för vänner till Arméns musikkår."
-join_heading = "Bli medlem i AMK:s vänner"
+join_heading = "Bli medlem i AMK:s vänner"
 join_text = "Medlemskapet är kostnadsfritt, och det räcker med ditt namn och din e-postadress."
 join_button = "Bli medlem"
 +++
