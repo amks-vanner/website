@@ -8,11 +8,12 @@ const { Document, Packer, Paragraph, TextRun, ImageRun, Header, Footer, Alignmen
 
 const F = 'Libre Baskerville';
 const VAPENROCK = '1A2238', ROD = 'B21C28', BLACK = '161B2A', GRA = '535A6A';
-// The horizontal lockup, 1197 × 331 px. 80 px (21.2 mm) high, the arms,
-// which fill 253 of its 331 rows, print at 16.2 mm: just over the
-// profile's 16 mm print minimum.
-const LOCKUP_HEIGHT = 80;
+// The horizontal lockup, whose arms fill its full height. At 62 px they
+// print at 16.4 mm: just over the profile's 16 mm print minimum. The width
+// follows from the PNG's own size.
+const LOCKUP_HEIGHT = 62;
 const lockup = fs.readFileSync(`${__dirname}/../../assets/images/logo/amks-vanner-liggande.png`);
+const LOCKUP_WIDTH = Math.round(LOCKUP_HEIGHT * lockup.readUInt32BE(16) / lockup.readUInt32BE(20));
 
 const p = (text, opts = {}) => new Paragraph({ ...opts, children: [new TextRun(text)] });
 
@@ -70,7 +71,7 @@ const doc = new Document({
     headers: { default: new Header({ children: [
       twoColumns(
         [new Paragraph({ spacing: { after: 0 }, children: [
-          new ImageRun({ type: 'png', data: lockup, transformation: { width: Math.round(LOCKUP_HEIGHT * 1197 / 331), height: LOCKUP_HEIGHT },
+          new ImageRun({ type: 'png', data: lockup, transformation: { width: LOCKUP_WIDTH, height: LOCKUP_HEIGHT },
             altText: { title: 'AMK:s vänner', description: 'AMK:s vänner', name: 'AMK:s vänner' } }),
         ] })],
         [small(['Dokumentets namn'], AlignmentType.RIGHT)],
